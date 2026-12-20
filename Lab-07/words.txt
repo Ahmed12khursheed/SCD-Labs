@@ -1,0 +1,10 @@
+Threads let a program do several jobs together
+A process has its own memory and interpreter
+The global interpreter lock lets only one thread run bytecode
+Sleeping threads give other threads a chance to use the processor
+Shared data must be protected with a lock to avoid wrong results
+Multiprocessing is a good choice for heavy mathematical calculations
+Input and output tasks such as reading files suit multithreading
+Each thread can be given a name to make debugging much easier
+Joining a thread makes the main program wait until it finishes
+Concurrent programming improves responsiveness and uses computer resources efficiently

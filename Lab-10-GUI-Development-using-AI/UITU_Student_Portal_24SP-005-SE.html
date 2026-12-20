@@ -1,0 +1,4635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UIT University — Student Portal (eDU SMARTZ NextGen) | 24SP-005-SE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   UIT University (UITU) eDU SMARTZ Student Portal — Design Tokens
+   Faithfully matches the real UITU Metronic / eDU SMARTZ Portal UI
+   ========================================================================== */
+
+:root {
+  /* Authentic UITU & eDU SMARTZ Palette */
+  --uitu-blue: #004A8F;
+  --uitu-blue-dark: #00356B;
+  --edu-blue: #3699FF;
+  --edu-blue-bright: #2684FF;
+  --edu-blue-soft: #E1F0FF;
+
+  --edu-purple: #8950FC;
+  --edu-purple-hover: #7337EE;
+  --edu-purple-soft: #EEE5FF;
+
+  --edu-red: #F64E60;
+  --edu-red-soft: #FFE2E5;
+
+  --edu-amber: #FFA800;
+  --edu-amber-soft: #FFF4DE;
+
+  --edu-teal: #1BC5BD;
+  --edu-teal-soft: #C9F7F5;
+
+  /* Light Surfaces (Exact eDU SMARTZ Canvas & White Sidebar) */
+  --bg-canvas: #EEF0F8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F3F6F9;
+  --bg-surface-hover: #EBEDF3;
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-hover: #F3F6F9;
+  --bg-sidebar-active: #F3F6F9;
+
+  /* Text Hierarchy */
+  --text-primary: #181C32;
+  --text-secondary: #3F4254;
+  --text-muted: #7E8299;
+  --text-light: #B5B5C3;
+
+  /* Borders & Dividers */
+  --border-subtle: #EBEDF3;
+  --border-strong: #D6D9E4;
+
+  /* Semantic Status */
+  --success-text: #0BB783;
+  --success-bg: #C9F7F5;
+  --success-border: #8FE5DF;
+  --success-solid: #1BC5BD;
+
+  --warning-text: #D98A00;
+  --warning-bg: #FFF4DE;
+  --warning-border: #FFE1A8;
+  --warning-solid: #FFA800;
+
+  --danger-text: #E02D44;
+  --danger-bg: #FFE2E5;
+  --danger-border: #FBB6BE;
+  --danger-solid: #F64E60;
+
+  --info-text: #1B7CE8;
+  --info-bg: #E1F0FF;
+  --info-border: #B3D7FF;
+  --info-solid: #3699FF;
+
+  /* Typography */
+  --font-sans: 'Poppins', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(76, 87, 125, 0.05);
+  --shadow-sm: 0 0 20px 0 rgba(76, 87, 125, 0.04);
+  --shadow-md: 0 6px 20px rgba(76, 87, 125, 0.08);
+  --shadow-lg: 0 16px 40px rgba(24, 28, 50, 0.16);
+
+  /* Radii & Dimensions */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-pill: 9999px;
+
+  --sidebar-width: 245px;
+  --topbar-height: 58px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-med: 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Dark Theme Overrides (Added Feature: Persistent Dark Mode) */
+[data-theme="dark"] {
+  --bg-canvas: #151521;
+  --bg-surface: #1E1E2D;
+  --bg-surface-subtle: #252538;
+  --bg-surface-hover: #2B2B40;
+  --bg-sidebar: #1B1B28;
+  --bg-sidebar-hover: #252538;
+  --bg-sidebar-active: #252538;
+
+  --edu-blue-soft: rgba(54, 153, 255, 0.16);
+  --edu-purple-soft: rgba(137, 80, 252, 0.18);
+  --edu-red-soft: rgba(246, 78, 96, 0.16);
+  --edu-amber-soft: rgba(255, 168, 0, 0.16);
+  --edu-teal-soft: rgba(27, 197, 189, 0.16);
+
+  --text-primary: #F3F6F9;
+  --text-secondary: #C5C7D8;
+  --text-muted: #8E92A9;
+  --text-light: #686C84;
+
+  --border-subtle: #2B2B40;
+  --border-strong: #383854;
+
+  --success-text: #2CE0D7;
+  --success-bg: rgba(27, 197, 189, 0.18);
+  --success-border: rgba(27, 197, 189, 0.35);
+
+  --warning-text: #FFC046;
+  --warning-bg: rgba(255, 168, 0, 0.18);
+  --warning-border: rgba(255, 168, 0, 0.35);
+
+  --danger-text: #FF7886;
+  --danger-bg: rgba(246, 78, 96, 0.18);
+  --danger-border: rgba(246, 78, 96, 0.35);
+
+  --info-text: #6EB5FF;
+  --info-bg: rgba(54, 153, 255, 0.18);
+  --info-border: rgba(54, 153, 255, 0.35);
+
+  --shadow-sm: 0 0 20px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.ui-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.link-inline {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--edu-blue);
+  white-space: nowrap;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+@media print {
+  .sidebar, .topbar, .subheader, .no-print, .toast-stack {
+    display: none !important;
+  }
+  .shell-main {
+    margin-left: 0 !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
+
+
+/* ==========================================================================
+   UITU eDU SMARTZ — White Sidebar Shell, Two-Tier Topbar & Login Layout
+   ========================================================================== */
+
+.app-root {
+  min-height: 100vh;
+}
+
+.portal-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- Clean White Left Sidebar (Matches Real UITU Portal) ---- */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  transition: transform var(--transition-med);
+}
+
+.sidebar-brand {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-theme="dark"] .brand-lockup {
+  background: #FFFFFF;
+  padding: 3px 9px;
+  border-radius: 8px;
+}
+
+.brand-collapse-icon {
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  padding: 4px;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 0 18px;
+}
+
+.nav-group {
+  margin-bottom: 12px;
+}
+
+.nav-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+}
+
+.nav-group-pill {
+  font-size: 9px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--edu-purple-soft);
+  color: var(--edu-purple);
+  font-weight: 700;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  position: relative;
+}
+
+.nav-item svg {
+  width: 17px;
+  height: 17px;
+  color: var(--text-light);
+  transition: color var(--transition-fast);
+}
+
+.nav-item:hover {
+  background: var(--bg-sidebar-hover);
+  color: var(--edu-blue);
+}
+
+.nav-item:hover svg {
+  color: var(--edu-blue);
+}
+
+.nav-item.active {
+  background: var(--bg-sidebar-active);
+  color: var(--edu-blue);
+  font-weight: 600;
+}
+
+.nav-item.active svg {
+  color: var(--edu-blue);
+}
+
+.nav-chevron {
+  margin-left: auto;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.nav-submenu {
+  padding: 2px 0 6px 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-subitem {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.2px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-subitem::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-light);
+}
+
+.nav-subitem:hover,
+.nav-subitem.active {
+  color: var(--edu-blue);
+  font-weight: 600;
+}
+
+.nav-subitem.active::before {
+  background: var(--edu-blue);
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-badge.warn {
+  background: var(--edu-red-soft);
+  color: var(--danger-text);
+}
+
+.nav-badge.purple {
+  background: var(--edu-purple-soft);
+  color: var(--edu-purple);
+}
+
+.nav-badge.teal {
+  background: var(--edu-teal-soft);
+  color: var(--success-text);
+}
+
+.sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ---- Main Column & Two-Tier Sticky Topbar ---- */
+.shell-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar-height);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  z-index: 30;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  place-items: center;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.welcome-user-pill strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.welcome-user-pill:hover {
+  background: var(--bg-surface-subtle);
+}
+
+/* Subheader Strip (Exact Row 2 of Real UITU Portal) */
+.subheader {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.subheader-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.subheader-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.subheader-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border-strong);
+}
+
+.subheader-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.subheader-date-pill {
+  background: var(--bg-surface-subtle);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.subheader-date-pill strong {
+  color: var(--edu-blue);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Topbar Controls */
+.cmd-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 11px;
+  min-width: 190px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-muted);
+  font-size: 12px;
+  transition: border-color var(--transition-fast);
+}
+
+.cmd-trigger:hover {
+  border-color: var(--border-strong);
+}
+
+.cmd-trigger svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cmd-trigger kbd {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: all var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--edu-blue);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.assistant-topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--edu-purple);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.assistant-topbar-btn:hover {
+  background: var(--edu-purple-hover);
+  transform: translateY(-1px);
+}
+
+.assistant-topbar-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Main Canvas ---- */
+.page-content {
+  padding: 22px 26px 34px;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.portal-bottom-footer {
+  padding: 12px 26px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.sidebar-scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 28, 50, 0.48);
+  z-index: 35;
+}
+
+@media (max-width: 1024px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-scrim.open { display: block; }
+  .shell-main { margin-left: 0; }
+  .mobile-menu-btn { display: grid; }
+  .cmd-trigger span { display: none; }
+  .cmd-trigger { min-width: auto; }
+}
+
+@media (max-width: 680px) {
+  .topbar, .subheader { padding-left: 14px; padding-right: 14px; }
+  .page-content { padding: 16px 14px 28px; }
+  .welcome-user-pill span.hide-sm { display: none; }
+}
+
+/* ==========================================================================
+   Login View (Authentic UITU eDU SMARTZ Split Portal)
+   ========================================================================== */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  background: var(--bg-canvas);
+}
+
+.login-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(54, 153, 255, 0.25), transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(137, 80, 252, 0.22), transparent 50%),
+    linear-gradient(145deg, #002B55 0%, #004A8F 60%, #1565B8 100%);
+  color: #FFFFFF;
+  padding: 48px 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.login-hero-inner {
+  max-width: 540px;
+}
+
+.login-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.login-logo-pill {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+}
+
+.login-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #E1F0FF;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.login-hero h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.login-hero p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #D6E7FA;
+  margin-bottom: 26px;
+}
+
+.login-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.login-highlight-card {
+  padding: 14px 15px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.login-highlight-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.login-highlight-card p {
+  font-size: 12px;
+  color: #CBE0F7;
+  margin: 0;
+}
+
+.login-hero-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  color: #B5D1F0;
+}
+
+.login-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 36px;
+  background: var(--bg-surface);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.portal-role-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 22px;
+}
+
+.portal-role-tab {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.portal-role-tab.active {
+  background: var(--bg-surface);
+  color: var(--edu-blue);
+  box-shadow: var(--shadow-xs);
+}
+
+.login-notice-box {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--edu-blue-soft);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 920px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-hero { padding: 30px 22px; }
+  .login-highlights { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================================
+   UITU eDU SMARTZ — Reusable UI Components (Cards, Buttons, Modals, Tables)
+   ========================================================================== */
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-4-8 { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.grid-main-side { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.grid-side-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+
+@media (max-width: 1120px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4-8, .grid-main-side, .grid-side-main { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}
+
+.stack-md { display: flex; flex-direction: column; gap: 18px; }
+.stack-sm { display: flex; flex-direction: column; gap: 10px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.row-center { display: flex; align-items: center; gap: 8px; }
+
+/* ---- Signature eDU SMARTZ Cards ---- */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card-pad {
+  padding: 20px 22px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 12px;
+}
+
+.card-header.bordered {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-subtitle {
+  font-size: 11.8px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.card-body {
+  padding: 8px 22px 20px;
+}
+
+.card-body.padded {
+  padding: 18px 22px;
+}
+
+/* ---- Signature Metronic Purple "View" Button (#8950FC) ---- */
+.btn-edu-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 6px;
+  background: var(--edu-purple);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-edu-view:hover {
+  background: var(--edu-purple-hover);
+  transform: translateY(-1px);
+}
+
+/* ---- Standard Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn svg { width: 15px; height: 15px; }
+.btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 6px; }
+.btn-lg { height: 42px; padding: 0 18px; font-size: 13.5px; }
+.btn-block { width: 100%; }
+
+.btn-primary {
+  background: var(--edu-blue);
+  color: #FFFFFF;
+}
+.btn-primary:hover { background: #187DE4; }
+
+.btn-purple {
+  background: var(--edu-purple);
+  color: #FFFFFF;
+}
+.btn-purple:hover { background: var(--edu-purple-hover); }
+
+.btn-amber {
+  background: var(--edu-amber);
+  color: #FFFFFF;
+}
+.btn-amber:hover { background: #E69500; }
+
+.btn-outline {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+.btn-outline:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+.btn-ghost:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.btn-danger-soft {
+  background: var(--edu-red-soft);
+  color: var(--danger-text);
+}
+
+/* ---- Badges ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.badge-success { background: var(--success-bg); color: var(--success-text); }
+.badge-warning { background: var(--warning-bg); color: var(--warning-text); }
+.badge-danger  { background: var(--danger-bg); color: var(--danger-text); }
+.badge-info    { background: var(--info-bg); color: var(--info-text); }
+.badge-purple  { background: var(--edu-purple-soft); color: var(--edu-purple); }
+.badge-neutral { background: var(--bg-surface-subtle); color: var(--text-secondary); }
+
+/* ---- Form Controls ---- */
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.form-control {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+textarea.form-control { height: auto; padding: 10px 12px; resize: vertical; }
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--edu-blue);
+  box-shadow: 0 0 0 3px rgba(54, 153, 255, 0.16);
+}
+
+/* ---- Tables ---- */
+.table-wrap { width: 100%; overflow-x: auto; }
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 11px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--bg-surface-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: var(--bg-surface-subtle); }
+
+/* ---- Signature Vibrant Blue Financial Ledger Table Header (Exact Screenshot 2) ---- */
+table.ledger-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+table.ledger-table thead th {
+  background: var(--edu-blue-bright);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 13px 12px;
+  white-space: nowrap;
+}
+
+table.ledger-table thead th:first-child { border-radius: 7px 0 0 7px; }
+table.ledger-table thead th:last-child  { border-radius: 0 7px 7px 0; }
+
+table.ledger-table tbody td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+
+table.ledger-table tbody tr:last-child td { border-bottom: none; }
+
+/* ---- Progress Bar with 75% Policy Marker ---- */
+.progress-track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+  overflow: visible;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--edu-teal);
+  transition: width 300ms ease;
+}
+
+.progress-fill.warn   { background: var(--edu-amber); }
+.progress-fill.danger { background: var(--edu-red); }
+
+.policy-marker-75 {
+  position: absolute;
+  left: 75%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text-primary);
+  opacity: 0.55;
+  border-radius: 2px;
+}
+
+/* ---- Segmented Tabs ---- */
+.seg-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  flex-wrap: wrap;
+}
+
+.seg-tab {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.seg-tab.active {
+  background: var(--bg-surface);
+  color: var(--edu-blue);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ---- Added Feature Banner ---- */
+.feature-banner {
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(137, 80, 252, 0.08), rgba(54, 153, 255, 0.1));
+  border: 1px solid rgba(137, 80, 252, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.feature-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.feature-banner-title svg {
+  width: 17px;
+  height: 17px;
+  color: var(--edu-purple);
+}
+
+.feature-banner p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+/* ---- Modals, Command Palette & Drawer ---- */
+.modal-backdrop, .cmd-backdrop, .drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 28, 50, 0.54);
+  backdrop-filter: blur(2px);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 700px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  background: var(--bg-surface);
+  z-index: 2;
+}
+
+.modal-body { padding: 20px 22px; }
+
+.cmd-backdrop { align-items: flex-start; padding-top: 11vh; }
+.cmd-panel {
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.cmd-results { max-height: 340px; overflow-y: auto; padding: 8px; }
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: var(--text-primary);
+}
+.cmd-item:hover { background: var(--bg-surface-subtle); }
+
+.drawer-backdrop { justify-content: flex-end; padding: 0; }
+.drawer-panel {
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #004A8F, #8950FC);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-canvas);
+}
+
+.chat-bubble {
+  max-width: 90%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 12.8px;
+  line-height: 1.55;
+}
+
+.chat-bubble.bot {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--edu-purple);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+
+.drawer-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.prompt-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.prompt-chip:hover {
+  border-color: var(--edu-purple);
+  color: var(--edu-purple);
+}
+
+.drawer-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.toast-stack {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border-radius: var(--radius-md);
+  background: #181C32;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--edu-teal);
+}
+
+
+/* ==========================================================================
+   UITU eDU SMARTZ — Exact Replicated Dashboard Widgets & Feature Page Styles
+   ========================================================================== */
+
+/* ---- Signature Red "My Stats" Mixed Widget (Exact Screenshot 1) ---- */
+.stats-mixed-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-mixed-header {
+  background: var(--edu-red);
+  color: #FFFFFF;
+  padding: 20px 22px 76px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 0 0 14px 14px;
+}
+
+.stats-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 18px 20px;
+  margin-top: -54px;
+}
+
+.stat-pastel-tile {
+  position: relative;
+  z-index: 2;
+  border-radius: 12px;
+  padding: 18px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  text-align: left;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.stat-pastel-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-pastel-tile svg {
+  width: 24px;
+  height: 24px;
+}
+
+.stat-pastel-tile.amber { background: var(--edu-amber-soft); color: var(--edu-amber); }
+.stat-pastel-tile.blue  { background: var(--edu-blue-soft);  color: var(--edu-blue); }
+.stat-pastel-tile.red   { background: var(--edu-red-soft);   color: var(--edu-red); }
+.stat-pastel-tile.teal  { background: var(--edu-teal-soft);  color: var(--edu-teal); }
+
+[data-theme="dark"] .stat-pastel-tile.amber { background: #332B1E; color: #FFC046; }
+[data-theme="dark"] .stat-pastel-tile.blue  { background: #1D2D44; color: #6EB5FF; }
+[data-theme="dark"] .stat-pastel-tile.red   { background: #38212C; color: #FF7886; }
+[data-theme="dark"] .stat-pastel-tile.teal  { background: #1A3437; color: #2CE0D7; }
+
+.stat-pastel-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.stat-pastel-val {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---- Signature "My Courses" List Rows (Exact Screenshot 1) ---- */
+.edu-course-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 0.85fr) minmax(0, 0.95fr) 34px;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.edu-course-row:last-child {
+  border-bottom: none;
+}
+
+.edu-course-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.edu-course-timings {
+  font-size: 11.2px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.edu-course-timings strong {
+  color: var(--text-secondary);
+}
+
+.edu-course-faculty {
+  font-size: 11.8px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.edu-course-room {
+  font-size: 11.2px;
+  color: var(--text-muted);
+  text-align: right;
+  font-weight: 500;
+}
+
+.edu-course-action {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: none;
+  background: var(--edu-blue-soft);
+  color: var(--edu-blue);
+  display: grid;
+  place-items: center;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.edu-course-action:hover {
+  background: var(--edu-blue);
+  color: #FFFFFF;
+}
+
+.edu-course-action svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 760px) {
+  .edu-course-row {
+    grid-template-columns: 1fr auto;
+  }
+  .edu-course-faculty, .edu-course-room {
+    text-align: left;
+  }
+}
+
+/* ---- Signature "My Overview" Pastel Icon Rows (Exact Screenshot 1) ---- */
+.overview-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.overview-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.overview-icon-box.blue   { background: var(--edu-blue-soft);   color: var(--edu-blue); }
+.overview-icon-box.amber  { background: var(--edu-amber-soft);  color: var(--edu-amber); }
+.overview-icon-box.teal   { background: var(--edu-teal-soft);   color: var(--edu-teal); }
+.overview-icon-box.red    { background: var(--edu-red-soft);    color: var(--edu-red); }
+.overview-icon-box.purple { background: var(--edu-purple-soft); color: var(--edu-purple); }
+
+.overview-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.overview-val {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---- Signature "My Activity" Blue-Ring Timeline (Exact Screenshot 1 & 2) ---- */
+.activity-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.activity-item {
+  display: grid;
+  grid-template-columns: 44px 18px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding-bottom: 14px;
+  position: relative;
+}
+
+.activity-item:last-child {
+  padding-bottom: 0;
+}
+
+.activity-time {
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  text-align: right;
+}
+
+.activity-node-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 100%;
+}
+
+.activity-ring {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2.5px solid var(--edu-blue);
+  background: var(--bg-surface);
+  z-index: 2;
+  margin-top: 2px;
+}
+
+.activity-line {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--border-subtle);
+  margin-top: 2px;
+}
+
+.activity-item:last-child .activity-line {
+  display: none;
+}
+
+.activity-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ---- Dashboard Interactive Todo Row (Upgraded Real Widget) ---- */
+.mini-todo-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+  font-size: 12px;
+}
+
+.mini-todo-row:last-child { border-bottom: none; }
+
+/* ---- Degree Completion Donut (Exact Screenshot 2, Enhanced with Live %) ---- */
+.degree-donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px 6px;
+  gap: 8px;
+}
+
+/* ---- Attendance Advisor Cards ---- */
+.att-row-card {
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.att-row-card.risk {
+  border-color: var(--danger-border);
+  background: linear-gradient(90deg, var(--edu-red-soft) 0%, var(--bg-surface) 38%);
+}
+
+.att-sim-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px dashed var(--border-strong);
+  font-size: 12px;
+}
+
+/* ---- GPA Predictor / What-If Simulator ---- */
+.gpa-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+
+.gpa-course-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 64px 124px 60px;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.gpa-course-row:last-child { border-bottom: none; }
+
+.grade-select {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ---- Academic Planner Kanban Board ---- */
+.kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .kanban-grid { grid-template-columns: 1fr; }
+}
+
+.kanban-col {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.kanban-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kanban-col-title {
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kanban-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+.task-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-card-title { font-weight: 700; font-size: 13px; color: var(--text-primary); }
+.task-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-muted); }
+
+/* ---- Bank Challan Slip ---- */
+.challan-slip {
+  border: 2px solid #004A8F;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  background: #FFFFFF;
+  color: #181C32;
+}
+
+.challan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #004A8F;
+  margin-bottom: 14px;
+}
+
+.challan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 18px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+
+/* ---- Support Tickets ---- */
+.ticket-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ticket-row:last-child { border-bottom: none; }
+.ticket-subject { font-weight: 700; font-size: 13.5px; margin-bottom: 3px; }
+.ticket-desc { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 6px; }
+
+.info-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.info-kv-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.info-kv-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+  </style>
+</head>
+<body>
+  <div id="app" class="app-root"></div>
+  <div id="modal-host" class="modal-backdrop hidden" aria-hidden="true"></div>
+  <div id="cmd-host" class="cmd-backdrop hidden" aria-hidden="true"></div>
+  <div id="assistant-host" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  <script>
+/* ==========================================================================
+   UITU eDU SMARTZ — Official UIT University Logo Lockup & Inline SVG Icons
+   ========================================================================== */
+
+window.UITU = window.UITU || {};
+
+/* Matches the exact circular blue UIT UNIVERSITY lockup in the live portal sidebar */
+window.UITU.UIT_LOGO_SVG = `
+<svg viewBox="0 0 132 38" width="112" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UIT University">
+  <circle cx="19" cy="19" r="16" stroke="#004A8F" stroke-width="3.2" fill="#FFFFFF"/>
+  <path d="M12.5 14V21.2C12.5 23.8 14.3 25.4 16.9 25.4C19.5 25.4 21.1 23.8 21.1 21.2V14" stroke="#004A8F" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="25" y1="15.5" x2="25" y2="25" stroke="#004A8F" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="25" cy="11.2" r="1.7" fill="#004A8F"/>
+  <text x="41" y="23" fill="#004A8F" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="22" letter-spacing="1.2">UIT</text>
+  <text x="41.5" y="33.5" fill="#004A8F" font-family="Poppins, 'Segoe UI', sans-serif" font-weight="600" font-size="7.6" letter-spacing="1.9">UNIVERSITY</text>
+</svg>`;
+
+window.UITU.ICONS = {
+  dashboard: `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2L3 9l9 7 9-7-9-7z" opacity="0.9"/><path d="M3 15l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  courses: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+  exam: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+  finance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`,
+  general: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
+  registration: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>`,
+  attendance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>`,
+  transcript: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+  support: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>`,
+  evaluations: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  profile: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  gpa: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+  planner: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/><path d="M3 10h18"/></svg>`,
+  sparkles: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>`,
+  bars: `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="7" width="3.5" height="13" rx="1"/><rect x="16.5" y="10" width="3.5" height="10" rx="1"/></svg>`,
+  userPlus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>`,
+  layers: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  mailCheck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>`,
+  edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+  cardBtn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+  bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+  logout: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`,
+  menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>`,
+  printer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+  send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+  alert: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`
+};
+
+window.UITU.icon = function (name) {
+  const raw = window.UITU.ICONS[name] || '';
+  return raw ? raw.replace('<svg ', '<svg class="ui-icon" width="17" height="17" ') : '';
+};
+
+
+/* ==========================================================================
+   UITU eDU SMARTZ — Authentic Fall 2026 BS Software Engineering Dataset
+   Matched directly to Student Portal Reference (24SP-005-SE)
+   ========================================================================== */
+
+window.UITU = window.UITU || {};
+
+window.UITU.GRADE_SCALE = [
+  { grade: 'A',  points: 4.00, range: '85–100%' },
+  { grade: 'A-', points: 3.67, range: '80–84%'  },
+  { grade: 'B+', points: 3.33, range: '75–79%'  },
+  { grade: 'B',  points: 3.00, range: '71–74%'  },
+  { grade: 'B-', points: 2.67, range: '68–70%'  },
+  { grade: 'C+', points: 2.33, range: '64–67%'  },
+  { grade: 'C',  points: 2.00, range: '61–63%'  },
+  { grade: 'C-', points: 1.67, range: '57–60%'  },
+  { grade: 'D',  points: 1.00, range: '50–56%'  },
+  { grade: 'F',  points: 0.00, range: '<50%'    }
+];
+
+window.UITU.DEFAULT_DATA = {
+  student: {
+    name: 'Ahmed Khursheed Farooqui',
+    initials: 'AF',
+    regNo: '24SP-005-SE',
+    enrollmentNo: 'UITU-24SP-UGRAD-00414',
+    domainUser: '24sp-005-se@students.uitu.edu.pk',
+    program: '(BS) - Software Engineering - 4YR',
+    department: 'Department of Computer Science',
+    campus: 'UIT University Main Campus, ST-13, Block 7, Gulshan-e-Iqbal, Karachi',
+    batch: 'Spring 2024',
+    currentSession: 'Fall 2026',
+    section: 'A',
+    status: 'Active',
+    advisor: 'Usman Waheed',
+    cgpa: 2.31,
+    currentBalance: 76094.00,
+    loanDeferment: 0,
+    registeredCoursesCount: 7.00,
+    earnedCredits: 76,
+    totalDegreeCredits: 132,
+    todayLabel: 'Friday, Dec 18 2026',
+    cnic: '42201-7384912-1',
+    dob: '19 July 2005',
+    phone: '+92 315 2849103',
+    guardianName: 'Khursheed Ahmed Farooqui',
+    guardianPhone: '+92 300 2418932',
+    address: 'Block 7, Gulshan-e-Iqbal, Karachi'
+  },
+
+  /* 7 Registered Fall 2026 Courses matching real eDU SMARTZ portal screenshot */
+  enrolledCourses: [
+    {
+      code: 'SEN-308',
+      title: 'Data Warehousing and Data Mining',
+      timings: 'Thu 14:30 - 15:25, Mon 11:30 - 12:25, Thu 13:30 - 14:25',
+      instructor: 'Syed Imran Jami',
+      room: 'COMPUTING LAB-IV, R-303, R-401',
+      credits: 3,
+      split: '3+0',
+      held: 24,
+      attended: 23,
+      predictedGrade: 'B+',
+      midterm: 23,
+      midtermMax: 30,
+      sessional: 16,
+      sessionalMax: 20,
+      lab: null,
+      labMax: null,
+      syllabus: [
+        'Data Warehouse Architecture, Star & Snowflake Schemas',
+        'ETL Pipelines, OLAP Operations & Dimensional Modeling',
+        'Association Rules (Apriori/FP-Growth) & Classification Trees',
+        'Clustering Algorithms (K-Means, DBSCAN) & Model Evaluation'
+      ],
+      sessions: [
+        { date: '17 Dec 2026', type: 'Lecture', status: 'Present', topic: 'K-Means & Hierarchical Clustering' },
+        { date: '14 Dec 2026', type: 'Lecture', status: 'Present', topic: 'Decision Trees & Naive Bayes' },
+        { date: '10 Dec 2026', type: 'Lecture', status: 'Absent',  topic: 'FP-Growth Frequent Itemsets' },
+        { date: '07 Dec 2026', type: 'Lecture', status: 'Present', topic: 'OLAP Cube Roll-up & Drill-down' }
+      ]
+    },
+    {
+      code: 'CSC-312',
+      title: 'Information Security',
+      timings: 'Thu 08:30 - 09:25, Thu 09:30 - 10:25, Thu 10:30 - 11:25',
+      instructor: 'Fauzan Saeed',
+      room: 'R-301',
+      credits: 3,
+      split: '3+0',
+      held: 24,
+      attended: 23,
+      predictedGrade: 'A-',
+      midterm: 25,
+      midtermMax: 30,
+      sessional: 17,
+      sessionalMax: 20,
+      lab: null,
+      labMax: null,
+      syllabus: [
+        'CIA Triad, Threat Modeling & Symmetric Encryption (AES)',
+        'Public-Key Cryptography (RSA, Diffie-Hellman) & PKI',
+        'Authentication, Access Control (RBAC) & Hash Signatures',
+        'Web Security (OWASP Top 10), TLS & Network Firewalls'
+      ],
+      sessions: [
+        { date: '17 Dec 2026', type: 'Lecture', status: 'Present', topic: 'OWASP Top 10 & SQL Injection Defense' },
+        { date: '10 Dec 2026', type: 'Lecture', status: 'Present', topic: 'TLS 1.3 Handshake & X.509 Certs' },
+        { date: '03 Dec 2026', type: 'Lecture', status: 'Present', topic: 'RSA & Digital Signatures' }
+      ]
+    },
+    {
+      code: 'CSC-314',
+      title: 'Parallel & Distributed Computing',
+      timings: 'Sat 08:30 - 09:25, Sat 09:30 - 10:25, Sat 10:30 - 11:25',
+      instructor: 'Shaukat Wasi',
+      room: 'COMPUTING LAB-II',
+      credits: 3,
+      split: '3+0',
+      held: 24,
+      attended: 17,
+      predictedGrade: 'B',
+      midterm: 21,
+      midtermMax: 30,
+      sessional: 15,
+      sessionalMax: 20,
+      lab: null,
+      labMax: null,
+      syllabus: [
+        'Flynn Taxonomy, Shared vs. Distributed Memory & Amdahl Law',
+        'OpenMP Multithreading & Race Condition Mitigation',
+        'MPI Message Passing & Distributed Consensus (Raft/Paxos)',
+        'MapReduce, Spark & Fault-Tolerant Microservices'
+      ],
+      sessions: [
+        { date: '12 Dec 2026', type: 'Lecture', status: 'Absent',  topic: 'Distributed Consensus & Raft' },
+        { date: '05 Dec 2026', type: 'Lecture', status: 'Present', topic: 'MPI Collective Scatter/Gather' },
+        { date: '28 Nov 2026', type: 'Lecture', status: 'Absent',  topic: 'OpenMP Reduction & Scheduling' }
+      ]
+    },
+    {
+      code: 'MGT-201',
+      title: 'Principles of Management',
+      timings: 'Sat 14:30 - 15:25, Sat 12:30 - 13:25, Sat 13:30 - 14:25',
+      instructor: 'Syed Hafeez-ur-Rahman',
+      room: 'R-202, R-301',
+      credits: 3,
+      split: '3+0',
+      held: 24,
+      attended: 23,
+      predictedGrade: 'B+',
+      midterm: 23,
+      midtermMax: 30,
+      sessional: 16.5,
+      sessionalMax: 20,
+      lab: null,
+      labMax: null,
+      syllabus: [
+        'Foundations of Management Functions (POLC Framework)',
+        'Strategic Planning, Decision Making & SWOT Analysis',
+        'Organizational Structure, HR & Team Leadership Styles',
+        'Operations Control, KPIs & Ethical Governance'
+      ],
+      sessions: [
+        { date: '12 Dec 2026', type: 'Lecture', status: 'Present', topic: 'Organizational Control & Balanced Scorecard' },
+        { date: '05 Dec 2026', type: 'Lecture', status: 'Present', topic: 'Leadership Models & Motivation Theories' }
+      ]
+    },
+    {
+      code: 'CSE-301L',
+      title: 'Software Construction and Development (Lab)',
+      timings: 'Mon 14:30 - 17:25',
+      instructor: 'Talha Ahmed',
+      room: 'Communication System Lab',
+      credits: 1,
+      split: '0+1',
+      held: 10,
+      attended: 10,
+      predictedGrade: 'A',
+      midterm: 14,
+      midtermMax: 15,
+      sessional: 19,
+      sessionalMax: 20,
+      lab: 14.5,
+      labMax: 15,
+      syllabus: [
+        'Clean Code, Modular Architecture & Refactoring Exercises',
+        'Design Patterns Implementation (Factory, Strategy, Observer)',
+        'Automated Unit Testing & Debugging Workflows',
+        'Lab 10: Graphical User Interface (GUI) Development using AI'
+      ],
+      sessions: [
+        { date: '14 Dec 2026', type: 'Lab', status: 'Present', topic: 'Lab 10: UITU Portal Replication using Gen-AI' },
+        { date: '07 Dec 2026', type: 'Lab', status: 'Present', topic: 'Lab 9: Unit Testing & Mocking' },
+        { date: '30 Nov 2026', type: 'Lab', status: 'Present', topic: 'Lab 8: Observer & Strategy Patterns' }
+      ]
+    },
+    {
+      code: 'CSE-301',
+      title: 'Software Construction and Development',
+      timings: 'Thu 15:30 - 16:25, Thu 16:30 - 17:25',
+      instructor: 'Usman Waheed',
+      room: 'COMPUTING LAB LIBRARY',
+      credits: 3,
+      split: '3+0',
+      held: 24,
+      attended: 23,
+      predictedGrade: 'A-',
+      midterm: 24,
+      midtermMax: 30,
+      sessional: 17.5,
+      sessionalMax: 20,
+      lab: null,
+      labMax: null,
+      syllabus: [
+        'Software Construction Best Practices & Design for Change',
+        'SOLID Principles, Cohesion, Coupling & Abstraction',
+        'Defensive Programming, Assertions & Exception Handling',
+        'Code Reviews, Continuous Integration & AI-Assisted Engineering'
+      ],
+      sessions: [
+        { date: '17 Dec 2026', type: 'Lecture', status: 'Present', topic: 'Modern GUI Architecture & AI Engineering' },
+        { date: '10 Dec 2026', type: 'Lecture', status: 'Present', topic: 'Refactoring Legacy Codebases Safely' },
+        { date: '03 Dec 2026', type: 'Lecture', status: 'Present', topic: 'Defensive Programming & Contracts' }
+      ]
+    },
+    {
+      code: 'SEN-308L',
+      title: 'Data Warehousing & Data Mining (Lab)',
+      timings: 'Mon 12:30 - 14:25',
+      instructor: 'Syed Imran Jami',
+      room: 'COMPUTING LAB-IV',
+      credits: 1,
+      split: '0+1',
+      held: 10,
+      attended: 10,
+      predictedGrade: 'A-',
+      midterm: 13,
+      midtermMax: 15,
+      sessional: 17,
+      sessionalMax: 20,
+      lab: 14,
+      labMax: 15,
+      syllabus: [
+        'Star Schema SQL Implementation & Power BI Cubes',
+        'Python Pandas / Scikit-Learn Classification & Clustering Labs'
+      ],
+      sessions: [
+        { date: '14 Dec 2026', type: 'Lab', status: 'Present', topic: 'Scikit-Learn K-Means & Silhouette Analysis' },
+        { date: '07 Dec 2026', type: 'Lab', status: 'Present', topic: 'ETL Pipeline Transformation Lab' }
+      ]
+    }
+  ],
+
+  /* Exact Activity Timeline from Real Portal Screenshots 1 & 2 */
+  activityLog: [
+    { date: '18-12', time: '06:59', text: 'Login Details : Student Logged In' },
+    { date: '17-12', time: '02:17', text: 'Login Details : Student Logged In' },
+    { date: '17-12', time: '01:46', text: 'Login Details : Student Logged Out' },
+    { date: '17-12', time: '01:44', text: 'Login Details : Student Logged In' },
+    { date: '14-12', time: '06:12', text: 'Login Details : Student Logged Out' },
+    { date: '14-12', time: '05:08', text: 'Login Details : Student Logged In' },
+    { date: '14-12', time: '11:50', text: 'Login Details : Student Logged In' },
+    { date: '14-12', time: '12:47', text: 'Login Details : Student Logged In' }
+  ],
+
+  /* Exact Financial Ledger Entries from Screenshot 2 + Fall 2026 Balance 76094.00 */
+  financialLedger: [
+    { desc: 'Advance (0000097646), 05189546 Meezan', nature: 'Admission Fee', session: 'Spring 2024', date: '19 Jan 2024', charging: 0, amount: -177170, balance: -177170 },
+    { desc: 'Fee structure', nature: 'Tuition Fee', session: 'Spring 2024', date: '15 Mar 2024', charging: 134670, amount: 0, balance: -42500 },
+    { desc: 'Semester Fee Structure (Fall 2024)', nature: 'Tuition Fee', session: 'Fall 2024', date: '09 Sep 2024', charging: 142500, amount: 0, balance: 100000 },
+    { desc: 'Challan Paid — Meezan Bank Gulshan', nature: 'Tuition Fee', session: 'Fall 2024', date: '24 Sep 2024', charging: 0, amount: -100000, balance: 0 },
+    { desc: 'Semester Fee Structure (Fall 2026 — 17 Cr)', nature: 'Tuition Fee', session: 'Fall 2026', date: '20 Aug 2026', charging: 156094, amount: 0, balance: 156094 },
+    { desc: 'Installment #1 Paid — 1Link / Kuickpay', nature: 'Tuition Fee', session: 'Fall 2026', date: '05 Sep 2026', charging: 0, amount: -80000, balance: 76094 }
+  ],
+
+  challans: [
+    {
+      id: 'CH-2026-005414',
+      semester: 'Fall 2026',
+      description: 'Fall 2026 Tuition Fee — Final Installment (Balance Due)',
+      issueDate: '01 Dec 2026',
+      dueDate: '28 Dec 2026',
+      paidDate: null,
+      bank: 'Meezan Bank Ltd. / 1Link Kuickpay',
+      amount: 76094,
+      status: 'Pending',
+      breakdown: [
+        { item: 'Fall 2026 Tuition & Computing Labs (17 Credit Hours)', amount: 156094 },
+        { item: 'Less: Installment #1 Paid (05 Sep 2026)', amount: -80000 }
+      ]
+    },
+    {
+      id: 'CH-2026-004912',
+      semester: 'Fall 2026',
+      description: 'Fall 2026 Tuition Fee — Installment #1',
+      issueDate: '20 Aug 2026',
+      dueDate: '08 Sep 2026',
+      paidDate: '05 Sep 2026',
+      bank: 'Meezan Bank Ltd. — Gulshan Branch',
+      amount: 80000,
+      status: 'Paid',
+      breakdown: [
+        { item: 'Installment #1 Tuition Deposit (BS-SE Fall 2026)', amount: 80000 }
+      ]
+    },
+    {
+      id: 'CH-2024-097646',
+      semester: 'Spring 2024',
+      description: 'Admission & Initial Tuition Advance (Ref: 05189546)',
+      issueDate: '15 Jan 2024',
+      dueDate: '20 Jan 2024',
+      paidDate: '19 Jan 2024',
+      bank: 'Meezan Bank Ltd.',
+      amount: 177170,
+      status: 'Paid',
+      breakdown: [
+        { item: 'Admission, Enrollment & Spring 2024 Advance', amount: 177170 }
+      ]
+    }
+  ],
+
+  cceCatalog: [
+    { code: 'SEN-412', title: 'Cloud Native & DevOps Engineering', credits: 3, instructor: 'Engr. Bilal Qureshi', seats: 14, schedule: 'Sat 10:00–13:00', category: 'SE Elective' },
+    { code: 'CSE-418', title: 'Generative AI & Prompt Engineering Workshop', credits: 2, instructor: 'Dr. Naveed Arshad', seats: 8, schedule: 'Fri 14:30–16:30', category: 'CCE Short Course' },
+    { code: 'SEN-425', title: 'Mobile Application Development (Flutter)', credits: 3, instructor: 'Ms. Hira Zahid', seats: 19, schedule: 'Tue/Thu 14:30–16:00', category: 'SE Elective' },
+    { code: 'SEC-310', title: 'Ethical Hacking & Defensive Security', credits: 3, instructor: 'Fauzan Saeed', seats: 6, schedule: 'Mon/Wed 15:00–16:30', category: 'Cyber Security' }
+  ],
+
+  announcements: [
+    {
+      id: 'n1',
+      tag: 'CSE-301',
+      tagTone: 'info',
+      title: 'Lab 10 Submission: Replicate UITU Student Portal using Gen-AI',
+      date: '18 Dec 2026',
+      body: 'Submit Gen-AI tool name, UI screenshots, UI codebase, and added feature description to Talha Ahmed (Communication System Lab).'
+    },
+    {
+      id: 'n2',
+      tag: 'Examinations',
+      tagTone: 'danger',
+      title: 'Fall 2026 Final Examination Admit Card & 75% Attendance Rule',
+      date: '16 Dec 2026',
+      body: 'Students must maintain ≥75% attendance and clear semester balance before downloading Fall 2026 Final Admit Cards.'
+    },
+    {
+      id: 'n3',
+      tag: 'QEC Survey',
+      tagTone: 'purple',
+      title: 'Course & Faculty Feedback Surveys Open for Fall 2026',
+      date: '12 Dec 2026',
+      body: 'Complete all pending course feedback surveys under Feedbacks / Surveys prior to results publication.'
+    }
+  ],
+
+  semesterHistory: [
+    {
+      term: 'Spring 2024',
+      sgpa: 2.25,
+      cgpa: 2.25,
+      credits: 16,
+      courses: [
+        { code: 'CSC-101', title: 'Programming Fundamentals', cr: 4, grade: 'C+', gp: 2.33 },
+        { code: 'CSC-102', title: 'Intro to Information & Comm. Tech', cr: 3, grade: 'B-', gp: 2.67 },
+        { code: 'MTH-101', title: 'Calculus & Analytical Geometry', cr: 3, grade: 'C', gp: 2.00 },
+        { code: 'PHY-101', title: 'Applied Physics', cr: 3, grade: 'C', gp: 2.00 },
+        { code: 'HSS-101', title: 'Functional English', cr: 3, grade: 'C+', gp: 2.33 }
+      ]
+    },
+    {
+      term: 'Fall 2024',
+      sgpa: 2.35,
+      cgpa: 2.30,
+      credits: 15,
+      courses: [
+        { code: 'CSC-104', title: 'Object-Oriented Programming', cr: 4, grade: 'B-', gp: 2.67 },
+        { code: 'SEN-102', title: 'Introduction to Software Engineering', cr: 3, grade: 'B', gp: 3.00 },
+        { code: 'MTH-104', title: 'Discrete Structures', cr: 3, grade: 'C', gp: 2.00 },
+        { code: 'HSS-104', title: 'Communication Skills', cr: 2, grade: 'C+', gp: 2.33 },
+        { code: 'CSC-106', title: 'Digital Logic Design', cr: 3, grade: 'C-', gp: 1.67 }
+      ]
+    },
+    {
+      term: 'Spring 2025',
+      sgpa: 2.20,
+      cgpa: 2.27,
+      credits: 15,
+      courses: [
+        { code: 'CSC-201', title: 'Data Structures & Algorithms', cr: 4, grade: 'C+', gp: 2.33 },
+        { code: 'SEN-202', title: 'Software Requirement Engineering', cr: 3, grade: 'B-', gp: 2.67 },
+        { code: 'MTH-201', title: 'Linear Algebra', cr: 3, grade: 'C-', gp: 1.67 },
+        { code: 'CSC-203', title: 'Computer Organization & Assembly', cr: 3, grade: 'C', gp: 2.00 },
+        { code: 'HSS-202', title: 'Islamic Studies / Ethics', cr: 2, grade: 'C+', gp: 2.33 }
+      ]
+    },
+    {
+      term: 'Fall 2025',
+      sgpa: 2.40,
+      cgpa: 2.30,
+      credits: 15,
+      courses: [
+        { code: 'CSC-205', title: 'Database Management Systems', cr: 4, grade: 'B-', gp: 2.67 },
+        { code: 'SEN-206', title: 'Software Design & Architecture', cr: 3, grade: 'B', gp: 3.00 },
+        { code: 'CSC-207', title: 'Operating Systems', cr: 4, grade: 'C', gp: 2.00 },
+        { code: 'MTH-205', title: 'Probability & Statistics', cr: 4, grade: 'C', gp: 2.00 }
+      ]
+    },
+    {
+      term: 'Spring 2026',
+      sgpa: 2.35,
+      cgpa: 2.31,
+      credits: 15,
+      courses: [
+        { code: 'CSC-210', title: 'Computer Networks', cr: 4, grade: 'C+', gp: 2.33 },
+        { code: 'SEN-212', title: 'Web Engineering', cr: 4, grade: 'B', gp: 3.00 },
+        { code: 'SEN-214', title: 'Human Computer Interaction', cr: 3, grade: 'C+', gp: 2.33 },
+        { code: 'CSC-216', title: 'Design & Analysis of Algorithms', cr: 4, grade: 'C-', gp: 1.67 }
+      ]
+    }
+  ],
+
+  s3Tickets: [
+    {
+      id: 'S3-2026-1482',
+      department: 'Finance / Accounts',
+      subject: 'Fall 2026 Final Fee Installment Extension Request (Rs. 76,094)',
+      description: 'Requesting extension of final installment due date to 28 Dec 2026 before final admit cards.',
+      date: '16 Dec 2026',
+      priority: 'High',
+      status: 'Open',
+      reply: 'Received by Accounts Office. Provisional clearance under review.'
+    },
+    {
+      id: 'S3-2026-1290',
+      department: 'Academics / SE Dept',
+      subject: 'Communication System Lab Schedule Confirmation (CSE-301L)',
+      description: 'Confirmed Monday 14:30 - 17:25 lab slot for Section A.',
+      date: '04 Sep 2026',
+      priority: 'Normal',
+      status: 'Resolved',
+      reply: 'Slot confirmed with Instructor Talha Ahmed. Updated on eDU SMARTZ.'
+    },
+    {
+      id: 'S3-2026-1145',
+      department: 'IT Support',
+      subject: 'Portal Password & Student Domain Mail Sync',
+      description: 'Reset password for 24SP-005-SE login.',
+      date: '18 Aug 2026',
+      priority: 'Normal',
+      status: 'Resolved',
+      reply: 'Credentials synced across eDU SMARTZ and UITU domain mail.'
+    }
+  ],
+
+  evaluations: [
+    { code: 'SEN-308',  title: 'Data Warehousing and Data Mining', instructor: 'Syed Imran Jami', submitted: true, avg: 4.5 },
+    { code: 'CSC-312',  title: 'Information Security', instructor: 'Fauzan Saeed', submitted: true, avg: 4.7 },
+    { code: 'CSC-314',  title: 'Parallel & Distributed Computing', instructor: 'Shaukat Wasi', submitted: false, avg: null },
+    { code: 'MGT-201',  title: 'Principles of Management', instructor: 'Syed Hafeez-ur-Rahman', submitted: false, avg: null },
+    { code: 'CSE-301L', title: 'Software Construction and Development (Lab)', instructor: 'Talha Ahmed', submitted: true, avg: 4.8 },
+    { code: 'CSE-301',  title: 'Software Construction and Development', instructor: 'Usman Waheed', submitted: true, avg: 4.7 }
+  ],
+
+  plannerTasks: [
+    { id: 't1', course: 'CSE-301L', title: 'Lab 10: Replicate UITU Student Portal using Gen-AI', due: '18 Dec 2026', priority: 'High', status: 'in_progress', type: 'Lab' },
+    { id: 't2', course: 'SEN-308',  title: 'Star Schema & Apriori Data Mining Case Study', due: '21 Dec 2026', priority: 'High', status: 'todo', type: 'Assignment' },
+    { id: 't3', course: 'CSC-312',  title: 'OWASP Top 10 Web Vulnerability Audit Report', due: '23 Dec 2026', priority: 'Medium', status: 'todo', type: 'Report' },
+    { id: 't4', course: 'CSC-314',  title: 'OpenMP & MPI Matrix Multiplication Benchmark', due: '26 Dec 2026', priority: 'High', status: 'in_progress', type: 'Project' },
+    { id: 't5', course: 'MGT-201',  title: 'Strategic SWOT Analysis Presentation Slides', due: '22 Dec 2026', priority: 'Medium', status: 'todo', type: 'Presentation' },
+    { id: 't6', course: 'CSE-301',  title: 'SOLID Refactoring & Code Smells Review Quiz', due: '15 Dec 2026', priority: 'Low', status: 'done', type: 'Quiz' }
+  ]
+};
+
+
+/* ==========================================================================
+   UITU eDU SMARTZ — Reactive State Store & Academic Calculators
+   ========================================================================== */
+
+window.UITU = window.UITU || {};
+
+(function () {
+  const STORAGE_KEY = 'uitu_edusmartz_v2';
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function loadPersisted() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function initState() {
+    const saved = loadPersisted();
+    const base = deepClone(window.UITU.DEFAULT_DATA);
+
+    const state = {
+      isLoggedIn: saved && typeof saved.isLoggedIn === 'boolean' ? saved.isLoggedIn : true,
+      activeView: 'dashboard',
+      theme: (saved && saved.theme) || 'light',
+      courseTab: 'enrolled',
+      plannerFilter: 'ALL',
+      s3Filter: 'ALL',
+      openMenus: { exam: false, fee: false, general: false, registration: false },
+      mobileNavOpen: false,
+      assistantOpen: false,
+      cmdOpen: false,
+      cmdQuery: '',
+      targetCgpa: 2.80,
+      attendanceSim: {},
+      registeredCce: (saved && saved.registeredCce) || [],
+      student: (saved && saved.student) || base.student,
+      enrolledCourses: (saved && saved.enrolledCourses) || base.enrolledCourses,
+      activityLog: base.activityLog,
+      financialLedger: (saved && saved.financialLedger) || base.financialLedger,
+      cceCatalog: base.cceCatalog,
+      announcements: base.announcements,
+      semesterHistory: base.semesterHistory,
+      challans: (saved && saved.challans) || base.challans,
+      s3Tickets: (saved && saved.s3Tickets) || base.s3Tickets,
+      evaluations: (saved && saved.evaluations) || base.evaluations,
+      plannerTasks: (saved && saved.plannerTasks) || base.plannerTasks,
+      chatMessages: [
+        {
+          role: 'bot',
+          text: "Assalam-o-Alaikum Ahmed! I'm your **UITU Campus Assistant** connected to your live **eDU SMARTZ** record (**24SP-005-SE**). Ask about your 75% attendance margin, how to raise your **2.31 CGPA**, your **Rs. 76,094** balance, or upcoming **CSE-301** deadlines!"
+        }
+      ]
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view')) {
+      const v = params.get('view');
+      if (v === 'login') {
+        state.isLoggedIn = false;
+      } else {
+        state.isLoggedIn = true;
+        state.activeView = v;
+      }
+    }
+    if (params.get('theme') === 'dark' || params.get('theme') === 'light') {
+      state.theme = params.get('theme');
+    }
+    if (params.get('assistant') === '1') {
+      state.assistantOpen = true;
+    }
+
+    return state;
+  }
+
+  window.UITU.state = initState();
+
+  window.UITU.saveState = function () {
+    const s = window.UITU.state;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        isLoggedIn: s.isLoggedIn,
+        theme: s.theme,
+        registeredCce: s.registeredCce,
+        student: s.student,
+        enrolledCourses: s.enrolledCourses,
+        financialLedger: s.financialLedger,
+        challans: s.challans,
+        s3Tickets: s.s3Tickets,
+        evaluations: s.evaluations,
+        plannerTasks: s.plannerTasks
+      }));
+    } catch (_) { /* ignore */ }
+  };
+
+  /* ---- Attendance Safe-Miss & Recovery Mathematics (UITU 75% Policy) ---- */
+  window.UITU.calcAttendance = function (held, attended) {
+    const pct = held > 0 ? (attended / held) * 100 : 100;
+    const minReq = 0.75;
+    let status = 'safe';
+    let badge = 'Safe Standing';
+    let safeToMiss = 0;
+    let neededToRecover = 0;
+
+    if (pct >= 80) {
+      status = 'safe';
+      badge = 'Safe Standing';
+      safeToMiss = Math.max(0, Math.floor((attended / minReq) - held));
+    } else if (pct >= 75) {
+      status = 'warn';
+      badge = 'Borderline';
+      safeToMiss = Math.max(0, Math.floor((attended / minReq) - held));
+    } else {
+      status = 'danger';
+      badge = 'Debarment Risk';
+      neededToRecover = Math.max(1, Math.ceil((minReq * held - attended) / (1 - minReq)));
+    }
+
+    return {
+      pct: Number(pct.toFixed(2)),
+      status,
+      badge,
+      safeToMiss,
+      neededToRecover
+    };
+  };
+
+  window.UITU.calcOverallAttendance = function () {
+    const courses = window.UITU.state.enrolledCourses;
+    const totals = courses.reduce((acc, c) => {
+      acc.held += c.held;
+      acc.attended += c.attended;
+      return acc;
+    }, { held: 0, attended: 0 });
+    return totals.held ? Number(((totals.attended / totals.held) * 100).toFixed(2)) : 100;
+  };
+
+  /* ---- GPA / CGPA Mathematics ---- */
+  window.UITU.gradeToPoints = function (grade) {
+    const found = window.UITU.GRADE_SCALE.find(g => g.grade === grade);
+    return found ? found.points : 0;
+  };
+
+  window.UITU.calcGpaProjection = function () {
+    const s = window.UITU.state;
+    let semCredits = 0;
+    let semQualityPoints = 0;
+
+    s.enrolledCourses.forEach(c => {
+      const gp = window.UITU.gradeToPoints(c.predictedGrade);
+      semCredits += c.credits;
+      semQualityPoints += c.credits * gp;
+    });
+
+    const projectedSgpa = semCredits > 0 ? semQualityPoints / semCredits : 0;
+    const prevPoints = s.student.cgpa * s.student.earnedCredits;
+    const newTotalCredits = s.student.earnedCredits + semCredits;
+    const projectedCgpa = newTotalCredits > 0 ? (prevPoints + semQualityPoints) / newTotalCredits : 0;
+
+    const remainingAfterTerm = Math.max(0, s.student.totalDegreeCredits - newTotalCredits);
+    const totalTargetPoints = s.targetCgpa * s.student.totalDegreeCredits;
+    const currentProjectedPoints = prevPoints + semQualityPoints;
+    const requiredFutureSgpa = remainingAfterTerm > 0
+      ? (totalTargetPoints - currentProjectedPoints) / remainingAfterTerm
+      : projectedCgpa;
+
+    return {
+      semCredits,
+      projectedSgpa: Number(projectedSgpa.toFixed(2)),
+      projectedCgpa: Number(projectedCgpa.toFixed(2)),
+      cgpaDelta: Number((projectedCgpa - s.student.cgpa).toFixed(2)),
+      newTotalCredits,
+      remainingAfterTerm,
+      requiredFutureSgpa: Number(requiredFutureSgpa.toFixed(2))
+    };
+  };
+})();
+
+
+/* ==========================================================================
+   UITU eDU SMARTZ — Replicated Core Portal Views (Faithful to Live Portal)
+   ========================================================================== */
+
+window.UITU = window.UITU || {};
+
+(function () {
+  const esc = (str) => String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const fmtPkr = (n) => {
+    const sign = n < 0 ? '-Rs. ' : 'Rs. ';
+    return sign + Math.abs(n).toLocaleString('en-PK');
+  };
+
+  window.UITU.esc = esc;
+  window.UITU.fmtPkr = fmtPkr;
+
+  /* ------------------------------------------------------------------------
+     1. UITU eDU SMARTZ Login Screen
+     ------------------------------------------------------------------------ */
+  window.UITU.renderLogin = function () {
+    const { UIT_LOGO_SVG, icon } = window.UITU;
+    return `
+      <div class="login-page">
+        <section class="login-hero">
+          <div class="login-hero-inner">
+            <div class="login-brand-row">
+              <div class="login-logo-pill">${UIT_LOGO_SVG}</div>
+            </div>
+
+            <div class="login-hero-tag">
+              ${icon('shield')}
+              <span>eDU SMARTZ Student Portal &bull; Fall 2026 Session</span>
+            </div>
+
+            <h1>UIT University Student Portal — Replicated &amp; Enhanced.</h1>
+            <p>
+              Faithful replication of UIT University's official <strong>eDU SMARTZ</strong> portal
+              with live <strong>My Stats</strong>, <strong>My Courses</strong>, <strong>Financial Ledger</strong>,
+              <strong>Degree Completion</strong>, plus four enhanced academic planning tools.
+            </p>
+
+            <div class="login-highlights">
+              <div class="login-highlight-card">
+                <h4>Faithful eDU SMARTZ UI</h4>
+                <p>Replicated dashboard widgets, white sidebar, activity timeline, and blue financial ledger.</p>
+              </div>
+              <div class="login-highlight-card">
+                <h4>CGPA What-If Predictor</h4>
+                <p>Simulate Fall 2026 grades from 2.31 CGPA and calculate target graduation SGPA.</p>
+              </div>
+              <div class="login-highlight-card">
+                <h4>75% Attendance Advisor</h4>
+                <p>Safe-to-miss margins, recovery class counter, and interactive What-If simulation.</p>
+              </div>
+              <div class="login-highlight-card">
+                <h4>Kanban Todo &amp; AI Helper</h4>
+                <p>Live Todo / Deadline Kanban board, Dark Mode, Ctrl+K search, and Campus AI drawer.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="login-hero-footer">
+            <span>eduboard.uit.edu &bull; eDU SMARTZ</span>
+            <span>CSE-301 Software Construction &amp; Development · Lab 10</span>
+          </div>
+        </section>
+
+        <section class="login-form-panel">
+          <div class="login-card">
+            <div class="portal-role-tabs" role="tablist">
+              <button type="button" class="portal-role-tab active" data-action="role-tab">Student Portal</button>
+              <button type="button" class="portal-role-tab" data-action="role-tab">Faculty Portal</button>
+              <button type="button" class="portal-role-tab" data-action="role-tab">Alumni / CCE</button>
+            </div>
+
+            <h2 style="font-size:22px;font-weight:700;margin-bottom:4px;">Sign in to eDU SMARTZ</h2>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:20px;">Enter your UITU Registration No. and Portal Password.</p>
+
+            <form id="login-form">
+              <div class="form-group">
+                <label class="form-label" for="login-reg">Registration No.</label>
+                <input id="login-reg" class="form-control mono" type="text" value="24SP-005-SE" required />
+              </div>
+
+              <div class="form-group">
+                <div class="row-between" style="margin-bottom:5px;">
+                  <label class="form-label" for="login-pass" style="margin:0;">Password</label>
+                  <a href="#" data-action="toast" data-msg="Password reset link sent to 24sp-005-se@students.uitu.edu.pk" style="font-size:11.5px;color:var(--edu-blue);font-weight:600;">Forgot password?</a>
+                </div>
+                <input id="login-pass" class="form-control" type="password" value="••••••••••••" required />
+              </div>
+
+              <div class="row-between" style="margin-bottom:18px;">
+                <label class="row-center" style="font-size:12px;color:var(--text-muted);cursor:pointer;">
+                  <input type="checkbox" checked />
+                  <span>Remember my session</span>
+                </label>
+                <span class="badge badge-success">Active Student</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block">
+                <span>Sign In to Dashboard</span>
+                ${icon('arrowRight')}
+              </button>
+            </form>
+
+            <div class="login-notice-box">
+              <strong>Demo Credentials Pre-filled:</strong><br/>
+              <strong>Ahmed Khursheed Farooqui</strong> (<span class="mono">24SP-005-SE</span> · BS Software Engineering · Fall 2026)
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     2. Authentic Replicated eDU SMARTZ Dashboard (Matches Both Uploaded Screenshots)
+     ------------------------------------------------------------------------ */
+  window.UITU.renderDashboard = function () {
+    const s = window.UITU.state;
+    const st = s.student;
+    const { icon, calcOverallAttendance, calcAttendance } = window.UITU;
+    const avgAtt = calcOverallAttendance();
+    const degPct = Math.round((st.earnedCredits / st.totalDegreeCredits) * 100);
+    const pendingEvals = s.evaluations.filter(e => !e.submitted).length;
+    const openTodos = s.plannerTasks.filter(t => t.status !== 'done');
+    const riskCourses = s.enrolledCourses.filter(c => calcAttendance(c.held, c.attended).status === 'danger');
+
+    // Degree Completion Donut Ring (exact mint-teal style from Screenshot 2, fixed to display live %)
+    const r = 48;
+    const circ = 2 * Math.PI * r;
+    const dashOff = circ * (1 - degPct / 100);
+
+    // My GPA Wave Sparkline (exact smooth pale-blue wave from Screenshot 1)
+    const gpaPts = s.semesterHistory.map(h => h.sgpa);
+    const w = 260, h = 68;
+    const coords = gpaPts.map((v, i) => {
+      const x = (i / Math.max(1, gpaPts.length - 1)) * w;
+      const y = h - 10 - ((v - 1.6) / 2.4) * (h - 20);
+      return [x, y];
+    });
+    const lineD = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    const areaD = `${lineD} L${w},${h} L0,${h} Z`;
+
+    return `
+      <div class="stack-md">
+        <!-- ROW 1: My Stats (4-col red mixed widget) + My Courses (8-col Fall 2026 list) -->
+        <section class="grid grid-4-8">
+          <div class="stats-mixed-card">
+            <div class="stats-mixed-header">My Stats</div>
+            <div class="stats-tiles-grid">
+              <button class="stat-pastel-tile amber" data-nav="finance">
+                ${icon('bars')}
+                <div class="stat-pastel-label">Current Balance<br/><span class="stat-pastel-val">(${st.currentBalance.toFixed(2)})</span></div>
+              </button>
+              <button class="stat-pastel-tile blue" data-nav="gpa-planner">
+                ${icon('userPlus')}
+                <div class="stat-pastel-label">CGPA<br/><span class="stat-pastel-val">(${st.cgpa.toFixed(2)})</span></div>
+              </button>
+              <button class="stat-pastel-tile red" data-nav="courses">
+                ${icon('layers')}
+                <div class="stat-pastel-label">Registered Courses<br/><span class="stat-pastel-val">(${st.registeredCoursesCount.toFixed(2)})</span></div>
+              </button>
+              <button class="stat-pastel-tile teal" data-nav="attendance">
+                ${icon('mailCheck')}
+                <div class="stat-pastel-label">Average Attendance<br/><span class="stat-pastel-val">(${avgAtt.toFixed(2)})</span></div>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">My Courses</div>
+                <div class="card-subtitle">${esc(st.currentSession)}</div>
+              </div>
+              <button class="btn-edu-view" data-nav="courses">View All</button>
+            </div>
+            <div class="card-body">
+              ${s.enrolledCourses.slice(0, 6).map(c => `
+                <div class="edu-course-row">
+                  <div>
+                    <div class="edu-course-name">${esc(c.title)}</div>
+                    <div class="edu-course-timings"><strong>Timings:</strong> ${esc(c.timings)}</div>
+                  </div>
+                  <div class="edu-course-faculty">${esc(c.instructor)}</div>
+                  <div class="edu-course-room">${esc(c.room)}</div>
+                  <button class="edu-course-action" data-action="open-course" data-code="${esc(c.code)}" title="View course syllabus &amp; marks">
+                    ${icon('cardBtn')}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 2: My Overview + My Activity + Right Column (My GPA & My Marked Attendance) -->
+        <section class="grid grid-3">
+          <!-- My Overview -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">My Overview</div>
+              <button class="btn-edu-view" data-nav="profile">Edit</button>
+            </div>
+            <div class="card-body">
+              <div class="overview-row">
+                <div class="overview-icon-box blue">${icon('courses')}</div>
+                <div>
+                  <div class="overview-label">Name</div>
+                  <div class="overview-val">${esc(st.name)}</div>
+                </div>
+              </div>
+              <div class="overview-row">
+                <div class="overview-icon-box amber">${icon('edit')}</div>
+                <div>
+                  <div class="overview-label">Registration No</div>
+                  <div class="overview-val mono">${esc(st.regNo)}</div>
+                </div>
+              </div>
+              <div class="overview-row">
+                <div class="overview-icon-box teal">${icon('registration')}</div>
+                <div>
+                  <div class="overview-label">Program Structure</div>
+                  <div class="overview-val">${esc(st.program)}</div>
+                </div>
+              </div>
+              <div class="overview-row">
+                <div class="overview-icon-box red">${icon('attendance')}</div>
+                <div>
+                  <div class="overview-label">Current Session</div>
+                  <div class="overview-val">${esc(st.currentSession)}</div>
+                </div>
+              </div>
+              <div class="overview-row">
+                <div class="overview-icon-box purple">${icon('shield')}</div>
+                <div>
+                  <div class="overview-label">Status</div>
+                  <div class="overview-val">${esc(st.status)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- My Activity -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">My Activity</div>
+              <button class="btn-edu-view" data-action="open-activity-modal">View</button>
+            </div>
+            <div class="card-body">
+              <div class="activity-timeline">
+                ${s.activityLog.slice(0, 7).map(item => `
+                  <div class="activity-item">
+                    <div class="activity-time">${esc(item.date)}<br/>${esc(item.time)}</div>
+                    <div class="activity-node-col">
+                      <span class="activity-ring"></span>
+                      <span class="activity-line"></span>
+                    </div>
+                    <div class="activity-text">${esc(item.text)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: My GPA + My Marked Attendance -->
+          <div class="stack-md">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">My GPA</div>
+                  <div class="card-subtitle">Current CGPA: <strong class="mono">${st.cgpa.toFixed(2)}</strong> &bull; What-If Simulator Ready</div>
+                </div>
+                <button class="btn-edu-view" data-nav="gpa-planner">View</button>
+              </div>
+              <div class="card-body" style="padding-bottom:14px;">
+                <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:72px;display:block;" role="img" aria-label="GPA Trend Sparkline">
+                  <path d="${areaD}" fill="var(--edu-blue-soft)" opacity="0.85"/>
+                  <path d="${lineD}" fill="none" stroke="var(--edu-blue)" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <div class="row-between" style="font-size:11px;color:var(--text-muted);margin-top:6px;">
+                  <span>Spring '24 (2.25)</span>
+                  <span>Spring '26 (2.35)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="flex:1;">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">My Marked Attendance</div>
+                  <div class="card-subtitle">${riskCourses.length ? `${riskCourses[0].code} below 75% threshold` : 'All courses above 75%'}</div>
+                </div>
+                <button class="btn-edu-view" data-nav="attendance">View</button>
+              </div>
+              <div class="card-body stack-sm">
+                ${s.enrolledCourses.slice(0, 4).map(c => {
+                  const a = calcAttendance(c.held, c.attended);
+                  return `
+                    <div>
+                      <div class="row-between" style="font-size:11.5px;margin-bottom:4px;">
+                        <span style="font-weight:600;">${esc(c.code)} · ${esc(c.title.slice(0, 22))}${c.title.length > 22 ? '…' : ''}</span>
+                        <strong class="mono" style="color:${a.status === 'danger' ? 'var(--danger-text)' : 'var(--success-text)'};">${a.pct.toFixed(1)}%</strong>
+                      </div>
+                      <div class="progress-track">
+                        <div class="progress-fill ${a.status === 'danger' ? 'danger' : ''}" style="width:${Math.min(100, a.pct)}%;"></div>
+                        <div class="policy-marker-75"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 3: Announcements + Todo List (Upgraded Interactive) + Feedbacks / Surveys (Exact Screenshot 2) -->
+        <section class="grid grid-3">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Announcements</div>
+              <button class="btn-edu-view" data-action="open-notifs">View</button>
+            </div>
+            <div class="card-body stack-sm">
+              ${s.announcements.map(n => `
+                <div style="padding-bottom:8px;border-bottom:1px dashed var(--border-subtle);">
+                  <div class="row-between" style="margin-bottom:2px;">
+                    <span class="badge badge-${n.tagTone}">${esc(n.tag)}</span>
+                    <span style="font-size:11px;color:var(--text-muted);">${esc(n.date)}</span>
+                  </div>
+                  <div style="font-weight:600;font-size:12.2px;">${esc(n.title)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Todo List <span class="badge badge-purple" style="font-size:10px;">Enhanced</span></div>
+              </div>
+              <button class="btn-edu-view" data-nav="planner">View</button>
+            </div>
+            <div class="card-body">
+              ${openTodos.slice(0, 4).map(t => `
+                <div class="mini-todo-row">
+                  <input type="checkbox" data-action="quick-toggle-task" data-id="${esc(t.id)}" aria-label="Complete ${esc(t.title)}" />
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.title)}</div>
+                    <div style="font-size:11px;color:var(--text-muted);"><span class="mono">${esc(t.course)}</span> &bull; Due ${esc(t.due)}</div>
+                  </div>
+                </div>
+              `).join('')}
+              <button class="btn btn-sm btn-outline btn-block" style="margin-top:10px;" data-action="open-add-task">${icon('plus')}<span>Add Quick Todo</span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Feedbacks / Surveys</div>
+              <button class="btn-edu-view" data-nav="evaluations">View</button>
+            </div>
+            <div class="card-body stack-sm">
+              <div style="padding:10px 12px;border-radius:8px;background:${pendingEvals ? 'var(--edu-amber-soft)' : 'var(--edu-teal-soft)'};font-size:12px;">
+                <strong>${pendingEvals ? `${pendingEvals} Fall 2026 Course Surveys Pending` : 'All Fall 2026 Surveys Completed!'}</strong>
+                <div style="color:var(--text-secondary);margin-top:2px;">Complete QEC faculty evaluations before final exams.</div>
+              </div>
+              ${s.evaluations.slice(0, 3).map(ev => `
+                <div class="row-between" style="font-size:12px;">
+                  <span><strong class="mono">${esc(ev.code)}</strong> ${esc(ev.instructor)}</span>
+                  <span class="badge ${ev.submitted ? 'badge-success' : 'badge-warning'}">${ev.submitted ? 'Done' : 'Pending'}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 4: Degree Completion Donut (4-col) + Financial Ledger Blue-Header Table (8-col) (Exact Screenshot 2) -->
+        <section class="grid grid-4-8">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Degree Completion</div>
+                <div class="card-subtitle">BS Software Engineering (132 Cr)</div>
+              </div>
+            </div>
+            <div class="card-body degree-donut-wrap">
+              <svg viewBox="0 0 128 128" width="136" height="136" role="img" aria-label="Degree Completion ${degPct}%">
+                <circle cx="64" cy="64" r="${r}" fill="none" stroke="var(--edu-teal-soft)" stroke-width="10"/>
+                <circle cx="64" cy="64" r="${r}" fill="none" stroke="var(--edu-teal)" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dashOff.toFixed(2)}" transform="rotate(-90 64 64)"/>
+                <circle cx="64" cy="16" r="3.5" fill="var(--edu-teal)"/>
+                <text x="64" y="69" text-anchor="middle" fill="var(--text-primary)" font-size="22" font-weight="800">${degPct}%</text>
+              </svg>
+              <div style="font-size:12px;color:var(--text-muted);text-align:center;">
+                <strong class="mono" style="color:var(--text-primary);">${st.earnedCredits} / ${st.totalDegreeCredits}</strong> Credit Hours Earned<br/>
+                <span>17 Cr. Hrs in progress (Fall 2026)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Financial Ledger</div>
+                <div class="card-subtitle">
+                  Current Balance: (${st.currentBalance.toFixed(2)})<br/>
+                  Loan/Deferment Amount: (${st.loanDeferment})
+                </div>
+              </div>
+              <button class="btn-edu-view" data-nav="finance">View</button>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>Description</th>
+                      <th>Fee Nature</th>
+                      <th>Session</th>
+                      <th>Date</th>
+                      <th style="text-align:right;">Charging</th>
+                      <th style="text-align:right;">Amount</th>
+                      <th style="text-align:right;">Current Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${s.financialLedger.slice(0, 4).map(row => `
+                      <tr>
+                        <td style="color:var(--text-secondary);font-weight:500;">${esc(row.desc)}</td>
+                        <td>${esc(row.nature)}</td>
+                        <td>${esc(row.session)}</td>
+                        <td>${esc(row.date)}</td>
+                        <td class="mono" style="text-align:right;">${row.charging}</td>
+                        <td class="mono" style="text-align:right;">${row.amount}</td>
+                        <td class="mono" style="text-align:right;font-weight:600;color:var(--text-primary);">${row.balance}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     3. Courses & Registration
+     ------------------------------------------------------------------------ */
+  window.UITU.renderCourses = function () {
+    const s = window.UITU.state;
+    const { icon } = window.UITU;
+    const totalCr = s.enrolledCourses.reduce((sum, c) => sum + c.credits, 0);
+
+    return `
+      <div class="stack-md">
+        <div class="row-between">
+          <div>
+            <h2 style="font-size:18px;font-weight:700;">Registered Courses &amp; CCE Registration</h2>
+            <p style="font-size:12.5px;color:var(--text-muted);">Fall 2026 · ${s.enrolledCourses.length} Registered Courses (${totalCr} Credit Hours)</p>
+          </div>
+          <div class="seg-tabs">
+            <button class="seg-tab ${s.courseTab === 'enrolled' ? 'active' : ''}" data-action="course-tab" data-tab="enrolled">My Courses (${s.enrolledCourses.length})</button>
+            <button class="seg-tab ${s.courseTab === 'cce' ? 'active' : ''}" data-action="course-tab" data-tab="cce">Course / CCE Registration</button>
+          </div>
+        </div>
+
+        ${s.courseTab === 'enrolled' ? `
+          <div class="card card-pad">
+            ${s.enrolledCourses.map(c => `
+              <div class="edu-course-row">
+                <div>
+                  <div class="edu-course-name"><span class="badge badge-info mono" style="margin-right:7px;">${esc(c.code)}</span>${esc(c.title)}</div>
+                  <div class="edu-course-timings"><strong>Timings:</strong> ${esc(c.timings)} &bull; ${c.credits} Cr (${esc(c.split)})</div>
+                </div>
+                <div class="edu-course-faculty">${esc(c.instructor)}</div>
+                <div class="edu-course-room">${esc(c.room)}</div>
+                <button class="edu-course-action" data-action="open-course" data-code="${esc(c.code)}" title="View syllabus &amp; marks">${icon('cardBtn')}</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="card">
+            <div class="card-header bordered">
+              <div>
+                <div class="card-title">${icon('registration')}<span>Spring Pre-Registration &amp; CCE Workshops</span></div>
+                <div class="card-subtitle">Select electives or short courses to add to your registration request</div>
+              </div>
+              <span class="badge badge-purple">${s.registeredCce.length} Selected</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Code</th><th>Course / Workshop</th><th>Category</th><th>Schedule</th><th>Seats</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  ${s.cceCatalog.map(item => {
+                    const isReg = s.registeredCce.includes(item.code);
+                    return `
+                      <tr>
+                        <td class="mono" style="font-weight:700;">${esc(item.code)}</td>
+                        <td><strong>${esc(item.title)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${esc(item.instructor)} · ${item.credits} Cr</div></td>
+                        <td><span class="badge badge-info">${esc(item.category)}</span></td>
+                        <td class="mono" style="font-size:12px;">${esc(item.schedule)}</td>
+                        <td><span class="badge ${item.seats < 10 ? 'badge-warning' : 'badge-success'}">${item.seats} left</span></td>
+                        <td><button class="btn btn-sm ${isReg ? 'btn-danger-soft' : 'btn-primary'}" data-action="toggle-cce" data-code="${esc(item.code)}">${isReg ? 'Drop' : 'Register'}</button></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     4. Attendance + Smart 75% Safe-Miss & Recovery Advisor (Added Feature #2)
+     ------------------------------------------------------------------------ */
+  window.UITU.renderAttendance = function () {
+    const s = window.UITU.state;
+    const { icon, calcAttendance, calcOverallAttendance } = window.UITU;
+    const overall = calcOverallAttendance();
+    const atRiskCount = s.enrolledCourses.filter(c => calcAttendance(c.held, c.attended).status === 'danger').length;
+
+    return `
+      <div class="stack-md">
+        <div class="feature-banner">
+          <div>
+            <div class="feature-banner-title">
+              ${icon('sparkles')}
+              <span>Added Feature #2: Smart 75% Attendance Safe-Miss &amp; Recovery Advisor</span>
+            </div>
+            <p>
+              Replaces legacy eDU SMARTZ's static percentage readout with exact safe-to-miss margins,
+              consecutive recovery plans, and interactive What-If simulation per course.
+            </p>
+          </div>
+          <div class="row-center">
+            <span class="badge badge-success mono">Avg: ${overall.toFixed(2)}%</span>
+            <span class="badge ${atRiskCount ? 'badge-danger' : 'badge-success'}">${atRiskCount} Below 75%</span>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          ${s.enrolledCourses.map(c => {
+            const sim = s.attendanceSim[c.code] || { addAttend: 0, addMiss: 0 };
+            const simHeld = c.held + sim.addAttend + sim.addMiss;
+            const simAttended = c.attended + sim.addAttend;
+            const live = calcAttendance(simHeld, simAttended);
+            const hasSim = sim.addAttend > 0 || sim.addMiss > 0;
+            const badgeTone = live.status === 'danger' ? 'badge-danger' : live.status === 'warn' ? 'badge-warning' : 'badge-success';
+
+            return `
+              <div class="att-row-card ${live.status === 'danger' ? 'risk' : ''}">
+                <div class="row-between">
+                  <div>
+                    <div class="row-center">
+                      <span class="badge badge-info mono">${esc(c.code)}</span>
+                      <strong style="font-size:14px;">${esc(c.title)}</strong>
+                      ${hasSim ? `<span class="badge badge-purple">Simulated</span>` : ''}
+                    </div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                      ${esc(c.instructor)} &bull; Attended <strong class="mono">${simAttended}/${simHeld}</strong> classes (${simHeld - simAttended} missed)
+                    </div>
+                  </div>
+                  <div class="row-center">
+                    <span class="mono" style="font-size:20px;font-weight:800;color:${live.status === 'danger' ? 'var(--danger-text)' : live.status === 'warn' ? 'var(--warning-text)' : 'var(--success-text)'};">${live.pct.toFixed(1)}%</span>
+                    <span class="badge ${badgeTone}">${esc(live.badge)}</span>
+                  </div>
+                </div>
+
+                <div class="progress-track">
+                  <div class="progress-fill ${live.status === 'danger' ? 'danger' : live.status === 'warn' ? 'warn' : ''}" style="width:${Math.min(100, live.pct)}%;"></div>
+                  <div class="policy-marker-75" title="UITU 75% Mandatory Minimum"></div>
+                </div>
+
+                <div class="att-sim-box">
+                  <div>
+                    ${live.status === 'danger'
+                      ? `<strong style="color:var(--danger-text);">Recovery Plan:</strong> Attend the next <strong>${live.neededToRecover} consecutive classes</strong> to clear &ge;75.0%.`
+                      : `<strong style="color:var(--success-text);">Safe Margin:</strong> You can safely miss up to <strong>${live.safeToMiss} more class${live.safeToMiss === 1 ? '' : 'es'}</strong> and stay above 75%.`}
+                  </div>
+                  <div class="row-center">
+                    <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">What-If:</span>
+                    <button class="btn btn-sm btn-outline" data-action="att-sim" data-code="${esc(c.code)}" data-op="attend">+1 Attend (${sim.addAttend})</button>
+                    <button class="btn btn-sm btn-outline" data-action="att-sim" data-code="${esc(c.code)}" data-op="miss">+1 Miss (${sim.addMiss})</button>
+                    ${hasSim ? `<button class="btn btn-sm btn-ghost" data-action="att-sim" data-code="${esc(c.code)}" data-op="reset">Reset</button>` : ''}
+                  </div>
+                </div>
+
+                <div class="row-center" style="flex-wrap:wrap;gap:6px;font-size:11.5px;">
+                  <span style="color:var(--text-muted);font-weight:600;">Marked Log:</span>
+                  ${c.sessions.slice(0, 4).map(ses => `
+                    <span class="badge ${ses.status === 'Present' ? 'badge-success' : 'badge-danger'}">${esc(ses.date)} · ${esc(ses.status)}</span>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     5. Exam / Transcript & CGPA Trend
+     ------------------------------------------------------------------------ */
+  window.UITU.renderTranscript = function () {
+    const s = window.UITU.state;
+    const st = s.student;
+    const { icon } = window.UITU;
+    const progressPct = Math.round((st.earnedCredits / st.totalDegreeCredits) * 100);
+
+    const pts = s.semesterHistory;
+    const chartW = 540, chartH = 165, padX = 56, padY = 24;
+    const minG = 1.8, maxG = 3.2;
+    const coords = pts.map((p, i) => {
+      const x = padX + (i * ((chartW - padX * 2) / Math.max(1, pts.length - 1)));
+      const y = chartH - padY - ((p.sgpa - minG) / (maxG - minG)) * (chartH - padY * 2);
+      const yC = chartH - padY - ((p.cgpa - minG) / (maxG - minG)) * (chartH - padY * 2);
+      return { x, y, yC, term: p.term, sgpa: p.sgpa, cgpa: p.cgpa };
+    });
+    const sgpaPath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const cgpaPath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.yC.toFixed(1)}`).join(' ');
+
+    return `
+      <div class="stack-md">
+        <div class="row-between">
+          <div>
+            <h2 style="font-size:18px;font-weight:700;">Exam Results &amp; Unofficial Transcript</h2>
+            <p style="font-size:12.5px;color:var(--text-muted);">${esc(st.name)} (${esc(st.regNo)}) &bull; ${esc(st.program)}</p>
+          </div>
+          <div class="row-center no-print">
+            <button class="btn btn-purple" data-nav="gpa-planner">${icon('gpa')}<span>Simulate CGPA Boost</span></button>
+            <button class="btn btn-primary" data-action="print-page">${icon('printer')}<span>Print Transcript</span></button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="card card-pad">
+            <div class="row-between" style="margin-bottom:10px;">
+              <div>
+                <div style="font-weight:700;font-size:14.5px;">SGPA vs. CGPA History</div>
+                <div style="font-size:12px;color:var(--text-muted);">Spring 2024 – Spring 2026 (5 Completed Semesters)</div>
+              </div>
+              <div class="row-center">
+                <span class="badge badge-info">SGPA</span>
+                <span class="badge badge-purple">CGPA</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 ${chartW} ${chartH}" style="width:100%;height:auto;display:block;">
+              ${[2.0, 2.4, 2.8, 3.2].map(val => {
+                const gy = chartH - padY - ((val - minG) / (maxG - minG)) * (chartH - padY * 2);
+                return `
+                  <line x1="${padX}" y1="${gy}" x2="${chartW - padX}" y2="${gy}" stroke="var(--border-subtle)" stroke-dasharray="4 4"/>
+                  <text x="14" y="${gy + 4}" fill="var(--text-muted)" font-size="11" font-family="var(--font-mono)">${val.toFixed(1)}</text>
+                `;
+              }).join('')}
+              <path d="${sgpaPath}" fill="none" stroke="#3699FF" stroke-width="3" stroke-linecap="round"/>
+              <path d="${cgpaPath}" fill="none" stroke="#8950FC" stroke-width="3" stroke-linecap="round"/>
+              ${coords.map(p => `
+                <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#3699FF" stroke="var(--bg-surface)" stroke-width="2"/>
+                <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="var(--text-primary)" font-size="10.5" font-weight="700" font-family="var(--font-mono)">${p.sgpa.toFixed(2)}</text>
+                <circle cx="${p.x}" cy="${p.yC}" r="4" fill="#8950FC" stroke="var(--bg-surface)" stroke-width="2"/>
+                <text x="${p.x}" y="${chartH - 4}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">${esc(p.term)}</text>
+              `).join('')}
+            </svg>
+          </div>
+
+          <div class="card card-pad stack-sm" style="justify-content:space-between;">
+            <div>
+              <div style="font-weight:700;font-size:14.5px;">Degree Completion Summary</div>
+              <div style="font-size:12px;color:var(--text-muted);">${esc(st.program)}</div>
+            </div>
+            <div class="row-between" style="padding:12px 14px;border-radius:10px;background:var(--edu-blue-soft);">
+              <div>
+                <div style="font-size:11px;color:var(--info-text);font-weight:700;">CURRENT CGPA</div>
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--info-text);">${st.cgpa.toFixed(2)}</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-success">Status: Active</span>
+                <div style="font-size:11.5px;color:var(--text-secondary);margin-top:4px;">Enrollment: ${esc(st.enrollmentNo)}</div>
+              </div>
+            </div>
+            <div>
+              <div class="row-between" style="font-size:12px;margin-bottom:5px;">
+                <span>Earned Credits: <strong class="mono">${st.earnedCredits} / ${st.totalDegreeCredits}</strong></span>
+                <strong class="mono">${progressPct}%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${progressPct}%;"></div>
+              </div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">
+                17 Cr. Hrs registered in Fall 2026 &bull; 39 Cr. Hrs remaining thereafter.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          ${s.semesterHistory.slice().reverse().map(sem => `
+            <div class="card">
+              <div class="card-header bordered">
+                <div>
+                  <div class="card-title">${esc(sem.term)}</div>
+                  <div class="card-subtitle">${sem.credits} Credit Hours</div>
+                </div>
+                <div class="row-center">
+                  <span class="badge badge-info mono">SGPA ${sem.sgpa.toFixed(2)}</span>
+                  <span class="badge badge-purple mono">CGPA ${sem.cgpa.toFixed(2)}</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Code</th><th>Course Title</th><th>Cr</th><th>Grade</th></tr></thead>
+                  <tbody>
+                    ${sem.courses.map(c => `
+                      <tr>
+                        <td class="mono" style="font-weight:700;">${esc(c.code)}</td>
+                        <td>${esc(c.title)}</td>
+                        <td class="mono">${c.cr}</td>
+                        <td><span class="badge ${c.grade.startsWith('B') || c.grade.startsWith('A') ? 'badge-success' : 'badge-warning'} mono">${esc(c.grade)}</span></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     6. Fee Ledger & Printable Bank Challans
+     ------------------------------------------------------------------------ */
+  window.UITU.renderFinance = function () {
+    const s = window.UITU.state;
+    const st = s.student;
+    const { icon } = window.UITU;
+
+    return `
+      <div class="stack-md">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Financial Ledger</div>
+              <div class="card-subtitle">Current Balance: (${st.currentBalance.toFixed(2)}) &bull; Loan/Deferment Amount: (${st.loanDeferment})</div>
+            </div>
+            <button class="btn btn-primary btn-sm" data-action="view-challan" data-id="CH-2026-005414">${icon('printer')}<span>Print Fall 2026 Challan</span></button>
+          </div>
+          <div class="card-body">
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Fee Nature</th>
+                    <th>Session</th>
+                    <th>Date</th>
+                    <th style="text-align:right;">Charging</th>
+                    <th style="text-align:right;">Amount</th>
+                    <th style="text-align:right;">Current Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${s.financialLedger.map(row => `
+                    <tr>
+                      <td style="color:var(--text-primary);font-weight:500;">${esc(row.desc)}</td>
+                      <td>${esc(row.nature)}</td>
+                      <td>${esc(row.session)}</td>
+                      <td>${esc(row.date)}</td>
+                      <td class="mono" style="text-align:right;">${row.charging}</td>
+                      <td class="mono" style="text-align:right;">${row.amount}</td>
+                      <td class="mono" style="text-align:right;font-weight:700;color:var(--text-primary);">${row.balance}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bordered">
+            <div>
+              <div class="card-title">${icon('finance')}<span>Fee Challans &amp; Vouchers</span></div>
+              <div class="card-subtitle">Payable via Meezan Bank Ltd. or 1Link / Kuickpay</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Challan #</th><th>Description</th><th>Due Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                ${s.challans.map(ch => `
+                  <tr>
+                    <td class="mono" style="font-weight:700;">${esc(ch.id)}</td>
+                    <td><strong>${esc(ch.description)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${esc(ch.bank)}</div></td>
+                    <td class="mono">${esc(ch.dueDate)}</td>
+                    <td class="mono" style="font-weight:700;">${fmtPkr(ch.amount)}</td>
+                    <td><span class="badge ${ch.status === 'Paid' ? 'badge-success' : 'badge-warning'}">${esc(ch.status)}</span></td>
+                    <td>
+                      <div class="row-center">
+                        <button class="btn btn-sm btn-outline" data-action="view-challan" data-id="${esc(ch.id)}">${icon('printer')}<span>Voucher</span></button>
+                        ${ch.status === 'Pending' ? `<button class="btn btn-sm btn-purple" data-action="pay-challan" data-id="${esc(ch.id)}">Pay Demo</button>` : ''}
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     7. S3 Support Desk (Integrated under General)
+     ------------------------------------------------------------------------ */
+  window.UITU.renderSupport = function () {
+    const s = window.UITU.state;
+    const { icon } = window.UITU;
+    const openCount = s.s3Tickets.filter(t => t.status === 'Open').length;
+    const resolvedCount = s.s3Tickets.filter(t => t.status === 'Resolved').length;
+    const filtered = s.s3Filter === 'ALL' ? s.s3Tickets : s.s3Tickets.filter(t => t.status === s.s3Filter);
+
+    return `
+      <div class="stack-md">
+        <div class="grid grid-4">
+          <div class="stat-pastel-tile blue"><div class="stat-pastel-label">Total S&sup3; Tickets</div><div class="stat-pastel-val mono" style="font-size:22px;">${s.s3Tickets.length}</div></div>
+          <div class="stat-pastel-tile amber"><div class="stat-pastel-label">Open / Pending</div><div class="stat-pastel-val mono" style="font-size:22px;">${openCount}</div></div>
+          <div class="stat-pastel-tile teal"><div class="stat-pastel-label">Resolved</div><div class="stat-pastel-val mono" style="font-size:22px;">${resolvedCount}</div></div>
+          <div class="stat-pastel-tile red"><div class="stat-pastel-label">Declined</div><div class="stat-pastel-val mono" style="font-size:22px;">0</div></div>
+        </div>
+
+        <div class="grid grid-side-main">
+          <div class="card">
+            <div class="card-header bordered">
+              <div class="card-title">${icon('plus')}<span>Compose S&sup3; Support Request</span></div>
+            </div>
+            <div class="card-body padded">
+              <form id="s3-form">
+                <div class="form-group">
+                  <label class="form-label" for="s3-dept">Department</label>
+                  <select id="s3-dept" class="form-control">
+                    <option>Academics / SE Dept</option>
+                    <option>Finance / Accounts</option>
+                    <option>Controller of Examinations</option>
+                    <option>IT Support</option>
+                    <option>Registrar Office</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="s3-priority">Priority</label>
+                  <select id="s3-priority" class="form-control"><option>Normal</option><option>High</option><option>Low</option></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="s3-subject">Subject</label>
+                  <input id="s3-subject" class="form-control" type="text" placeholder="e.g., Installment Extension / Lab Slot Inquiry" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="s3-desc">Details</label>
+                  <textarea id="s3-desc" class="form-control" rows="4" placeholder="Include course code, challan number, or relevant details..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-purple btn-block">${icon('send')}<span>Submit S&sup3; Ticket</span></button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header bordered">
+              <div class="card-title">${icon('support')}<span>S&sup3; Ticket Inbox &amp; Outbox</span></div>
+              <div class="seg-tabs">
+                <button class="seg-tab ${s.s3Filter === 'ALL' ? 'active' : ''}" data-action="s3-filter" data-filter="ALL">All</button>
+                <button class="seg-tab ${s.s3Filter === 'Open' ? 'active' : ''}" data-action="s3-filter" data-filter="Open">Open</button>
+                <button class="seg-tab ${s.s3Filter === 'Resolved' ? 'active' : ''}" data-action="s3-filter" data-filter="Resolved">Resolved</button>
+              </div>
+            </div>
+            <div>
+              ${filtered.map(t => `
+                <div class="ticket-row">
+                  <div style="flex:1;">
+                    <div class="row-center" style="margin-bottom:4px;flex-wrap:wrap;">
+                      <span class="badge badge-info mono">${esc(t.id)}</span>
+                      <span class="badge badge-neutral">${esc(t.department)}</span>
+                      <span style="font-size:11.5px;color:var(--text-muted);">${esc(t.date)}</span>
+                    </div>
+                    <div class="ticket-subject">${esc(t.subject)}</div>
+                    <div class="ticket-desc">${esc(t.description)}</div>
+                    <div style="font-size:12px;padding:7px 10px;border-radius:6px;background:var(--bg-surface-subtle);border-left:3px solid var(--edu-purple);color:var(--text-secondary);">
+                      <strong>Response:</strong> ${esc(t.reply)}
+                    </div>
+                  </div>
+                  <span class="badge ${t.status === 'Resolved' ? 'badge-success' : 'badge-warning'}">${esc(t.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     8. Feedbacks / Surveys (QEC Faculty Course Evaluations)
+     ------------------------------------------------------------------------ */
+  window.UITU.renderEvaluations = function () {
+    const s = window.UITU.state;
+    const { icon } = window.UITU;
+    const done = s.evaluations.filter(e => e.submitted).length;
+    const total = s.evaluations.length;
+
+    return `
+      <div class="stack-md">
+        <div class="feature-banner">
+          <div>
+            <div class="feature-banner-title">${icon('evaluations')}<span>Fall 2026 Feedbacks &amp; QEC Surveys (${done}/${total} Completed)</span></div>
+            <p>Submit confidential course and instructor feedback to ensure smooth Fall 2026 result release.</p>
+          </div>
+          <span class="badge ${done === total ? 'badge-success' : 'badge-warning'} mono">${done}/${total} Done</span>
+        </div>
+
+        <div class="grid grid-2">
+          ${s.evaluations.map(ev => `
+            <div class="card card-pad stack-sm">
+              <div class="row-between">
+                <span class="badge badge-info mono">${esc(ev.code)}</span>
+                <span class="badge ${ev.submitted ? 'badge-success' : 'badge-warning'}">${ev.submitted ? 'Submitted' : 'Pending'}</span>
+              </div>
+              <div>
+                <h3 style="font-size:14.5px;font-weight:700;">${esc(ev.title)}</h3>
+                <div style="font-size:12px;color:var(--text-muted);">Instructor: ${esc(ev.instructor)}</div>
+              </div>
+              ${ev.submitted ? `
+                <div style="padding:10px 12px;border-radius:8px;background:var(--edu-teal-soft);color:var(--success-text);font-size:12px;font-weight:600;">
+                  Feedback recorded (Rating: ${ev.avg}/5.0).
+                </div>
+              ` : `
+                <form class="eval-form stack-sm" data-code="${esc(ev.code)}" style="padding-top:8px;border-top:1px solid var(--border-subtle);">
+                  <div class="row-between">
+                    <span style="font-size:12px;font-weight:600;">Teaching Quality (1–5)</span>
+                    <select class="grade-select" name="r1"><option value="5" selected>5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option></select>
+                  </div>
+                  <div class="row-between">
+                    <span style="font-size:12px;font-weight:600;">Course Material &amp; Labs (1–5)</span>
+                    <select class="grade-select" name="r2"><option value="5">5 - Excellent</option><option value="4" selected>4 - Good</option><option value="3">3 - Average</option></select>
+                  </div>
+                  <button type="submit" class="btn btn-purple btn-sm">Submit Survey</button>
+                </form>
+              `}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     9. Student Profile
+     ------------------------------------------------------------------------ */
+  window.UITU.renderProfile = function () {
+    const st = window.UITU.state.student;
+    const { icon } = window.UITU;
+    return `
+      <div class="grid grid-side-main">
+        <div class="card card-pad stack-md">
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--border-subtle);">
+            <div style="width:68px;height:68px;border-radius:50%;background:var(--edu-blue-soft);color:var(--edu-blue);font-size:24px;font-weight:800;display:grid;place-items:center;">${esc(st.initials)}</div>
+            <h2 style="font-size:17px;font-weight:700;">${esc(st.name)}</h2>
+            <div class="mono" style="font-size:12.5px;color:var(--edu-blue);font-weight:700;">${esc(st.regNo)}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${esc(st.program)}</div>
+            <div class="row-center">
+              <span class="badge badge-success">${esc(st.status)}</span>
+              <span class="badge badge-info">Section ${esc(st.section)}</span>
+            </div>
+          </div>
+          <div class="stack-sm" style="font-size:12.5px;">
+            <div><span style="color:var(--text-muted);">Enrollment No:</span><br/><strong class="mono">${esc(st.enrollmentNo)}</strong></div>
+            <div><span style="color:var(--text-muted);">Student Email:</span><br/><strong class="mono">${esc(st.domainUser)}</strong></div>
+            <div><span style="color:var(--text-muted);">Faculty Advisor:</span><br/><strong>${esc(st.advisor)}</strong></div>
+          </div>
+        </div>
+
+        <div class="stack-md">
+          <div class="card">
+            <div class="card-header bordered"><div class="card-title">${icon('profile')}<span>Official Registration Profile</span></div></div>
+            <div class="card-body padded info-kv-grid">
+              <div><div class="info-kv-label">Full Name</div><div class="info-kv-val">${esc(st.name)}</div></div>
+              <div><div class="info-kv-label">Registration No</div><div class="info-kv-val mono">${esc(st.regNo)}</div></div>
+              <div><div class="info-kv-label">Enrollment No</div><div class="info-kv-val mono">${esc(st.enrollmentNo)}</div></div>
+              <div><div class="info-kv-label">Current Session</div><div class="info-kv-val">${esc(st.currentSession)} (Sec ${esc(st.section)})</div></div>
+              <div><div class="info-kv-label">Guardian Name</div><div class="info-kv-val">${esc(st.guardianName)}</div></div>
+              <div><div class="info-kv-label">Campus</div><div class="info-kv-val">ST-13, Block 7, Gulshan-e-Iqbal, Karachi</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header bordered"><div class="card-title">Update Contact Info</div></div>
+            <div class="card-body padded">
+              <form id="profile-form" class="stack-sm">
+                <div class="grid grid-2">
+                  <div class="form-group" style="margin:0;"><label class="form-label" for="prof-phone">Mobile Number</label><input id="prof-phone" class="form-control mono" value="${esc(st.phone)}" required /></div>
+                  <div class="form-group" style="margin:0;"><label class="form-label" for="prof-guardian">Emergency Phone</label><input id="prof-guardian" class="form-control mono" value="${esc(st.guardianPhone)}" required /></div>
+                </div>
+                <div class="form-group" style="margin:0;"><label class="form-label" for="prof-addr">Address</label><input id="prof-addr" class="form-control" value="${esc(st.address)}" required /></div>
+                <div><button type="submit" class="btn btn-primary btn-sm">Save Changes</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+})();
+
+
+/* ==========================================================================
+   UITU eDU SMARTZ — Added Desired Features
+   1. Interactive CGPA Predictor & Target Graduation Solver
+   2. Academic Deadline & Assignment Kanban Hub (Connected to Dashboard Todo)
+   3. Context-Aware UITU Campus AI Assistant Drawer
+   4. Global Quick Search & Command Palette (Ctrl+K)
+   ========================================================================== */
+
+window.UITU = window.UITU || {};
+
+(function () {
+  /* ------------------------------------------------------------------------
+     ADDED FEATURE #1: Interactive CGPA Predictor & Target Graduation Solver
+     ------------------------------------------------------------------------ */
+  window.UITU.renderGpaPlanner = function () {
+    const s = window.UITU.state;
+    const { icon, esc, GRADE_SCALE, calcGpaProjection, gradeToPoints } = window.UITU;
+    const proj = calcGpaProjection();
+
+    const radius = 62;
+    const circ = 2 * Math.PI * radius;
+    const ratio = Math.min(1, Math.max(0, proj.projectedCgpa / 4.0));
+    const dashOffset = circ * (1 - ratio);
+
+    const standingLabel = proj.projectedCgpa >= 3.50
+      ? "Dean's Honor List"
+      : proj.projectedCgpa >= 2.50
+        ? 'Strong Academic Standing'
+        : proj.projectedCgpa >= 2.00
+          ? 'Good / Active Standing'
+          : 'Probation Risk';
+
+    const standingTone = proj.projectedCgpa >= 2.50 ? 'badge-success' : proj.projectedCgpa >= 2.00 ? 'badge-info' : 'badge-danger';
+    const targetAchievable = proj.requiredFutureSgpa <= 4.0;
+
+    return `
+      <div class="stack-md">
+        <div class="feature-banner">
+          <div>
+            <div class="feature-banner-title">
+              ${icon('sparkles')}
+              <span>Added Feature #1: Interactive CGPA Predictor &amp; Target Graduation Solver</span>
+            </div>
+            <p>
+              Test "What-If" Fall 2026 grades across your ${proj.semCredits} enrolled credits to see how quickly
+              you can raise your current <strong>${s.student.cgpa.toFixed(2)} CGPA</strong> and compute the exact SGPA required to hit your graduation goal.
+            </p>
+          </div>
+          <div class="row-center">
+            <button class="btn btn-sm btn-outline" data-action="gpa-preset" data-preset="realistic">Current Forecast</button>
+            <button class="btn btn-sm btn-purple" data-action="gpa-preset" data-preset="all-a">Simulate All A's</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="card">
+            <div class="card-header bordered">
+              <div>
+                <div class="card-title">${icon('gpa')}<span>Fall 2026 Grade Simulator (BS-SE)</span></div>
+                <div class="card-subtitle">Select projected grades for each registered course to recalculate live</div>
+              </div>
+              <span class="badge badge-info mono">${proj.semCredits} Cr. Hrs</span>
+            </div>
+            <div>
+              <div class="gpa-course-row" style="background:var(--bg-surface-subtle);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">
+                <div>Code</div>
+                <div>Course Title</div>
+                <div>Credits</div>
+                <div>Expected Grade</div>
+                <div style="text-align:right;">Pts</div>
+              </div>
+              ${s.enrolledCourses.map(c => {
+                const gp = gradeToPoints(c.predictedGrade);
+                const qp = (gp * c.credits).toFixed(2);
+                return `
+                  <div class="gpa-course-row">
+                    <div class="mono" style="font-weight:700;color:var(--edu-blue);">${esc(c.code)}</div>
+                    <div>
+                      <div style="font-weight:600;">${esc(c.title)}</div>
+                      <div style="font-size:11.5px;color:var(--text-muted);">${esc(c.instructor)}</div>
+                    </div>
+                    <div class="mono" style="font-weight:600;">${c.credits} Cr</div>
+                    <div>
+                      <select class="grade-select" data-action="change-grade" data-code="${esc(c.code)}">
+                        ${GRADE_SCALE.map(g => `
+                          <option value="${g.grade}" ${c.predictedGrade === g.grade ? 'selected' : ''}>
+                            ${g.grade} (${g.points.toFixed(2)})
+                          </option>
+                        `).join('')}
+                      </select>
+                    </div>
+                    <div class="mono" style="text-align:right;font-weight:700;">${qp}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="stack-md">
+            <div class="card card-pad">
+              <div class="gpa-gauge-wrap">
+                <svg viewBox="0 0 156 156" width="150" height="150" aria-label="Projected CGPA">
+                  <circle cx="78" cy="78" r="${radius}" fill="none" stroke="var(--bg-surface-subtle)" stroke-width="11"/>
+                  <circle cx="78" cy="78" r="${radius}" fill="none" stroke="var(--edu-teal)"
+                    stroke-width="11" stroke-linecap="round"
+                    stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"
+                    transform="rotate(-90 78 78)"/>
+                  <text x="78" y="74" text-anchor="middle" fill="var(--text-primary)" font-size="28" font-weight="800" font-family="var(--font-mono)">${proj.projectedCgpa.toFixed(2)}</text>
+                  <text x="78" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">PROJECTED CGPA</text>
+                </svg>
+                <span class="badge ${standingTone}" style="margin-top:6px;">${standingLabel}</span>
+              </div>
+
+              <div class="grid grid-2" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+                <div style="text-align:center;">
+                  <div style="font-size:11px;color:var(--text-muted);font-weight:600;">FALL '26 SGPA</div>
+                  <div class="mono" style="font-size:21px;font-weight:800;color:var(--edu-blue);">${proj.projectedSgpa.toFixed(2)}</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="font-size:11px;color:var(--text-muted);font-weight:600;">CGPA GAIN</div>
+                  <div class="mono" style="font-size:21px;font-weight:800;color:${proj.cgpaDelta >= 0 ? 'var(--success-text)' : 'var(--danger-text)'};">
+                    ${proj.cgpaDelta >= 0 ? '+' : ''}${proj.cgpaDelta.toFixed(2)}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-pad stack-sm">
+              <div class="row-between">
+                <strong style="font-size:13.5px;">Target Graduation CGPA Solver</strong>
+                <span class="badge badge-purple mono">Goal: ${s.targetCgpa.toFixed(2)}</span>
+              </div>
+              <p style="font-size:12px;color:var(--text-muted);">
+                Slide your target BS-SE graduation CGPA (132 total credits) to calculate the average SGPA needed across your remaining ${proj.remainingAfterTerm} credits:
+              </p>
+              <input type="range" min="2.30" max="3.30" step="0.05" value="${s.targetCgpa}" data-action="target-cgpa" style="width:100%;accent-color:var(--edu-purple);" />
+              <div style="padding:11px 13px;border-radius:8px;background:${targetAchievable ? 'var(--edu-teal-soft)' : 'var(--edu-red-soft)'};color:${targetAchievable ? 'var(--success-text)' : 'var(--danger-text)'};font-size:12.2px;font-weight:600;">
+                ${targetAchievable
+                  ? `To graduate with <strong>${s.targetCgpa.toFixed(2)} CGPA</strong>, maintain an average SGPA of <strong class="mono">${Math.max(0, proj.requiredFutureSgpa).toFixed(2)}</strong> over your remaining ${proj.remainingAfterTerm} credits.`
+                  : `A ${s.targetCgpa.toFixed(2)} goal requires ${proj.requiredFutureSgpa.toFixed(2)} future SGPA (>4.00). Boost your Fall 2026 grades above!`}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     ADDED FEATURE #3: Academic Deadline & Todo Kanban Hub
+     ------------------------------------------------------------------------ */
+  window.UITU.renderPlanner = function () {
+    const s = window.UITU.state;
+    const { icon, esc } = window.UITU;
+
+    const courses = ['ALL', ...s.enrolledCourses.map(c => c.code)];
+    const tasks = s.plannerFilter === 'ALL' ? s.plannerTasks : s.plannerTasks.filter(t => t.course === s.plannerFilter);
+
+    const cols = [
+      { key: 'todo', title: 'To Do', dot: '#FFA800', next: 'in_progress', nextLabel: 'Start' },
+      { key: 'in_progress', title: 'In Progress', dot: '#3699FF', next: 'done', nextLabel: 'Mark Submitted' },
+      { key: 'done', title: 'Submitted / Completed', dot: '#1BC5BD', next: 'todo', nextLabel: 'Reopen' }
+    ];
+
+    return `
+      <div class="stack-md">
+        <div class="feature-banner">
+          <div>
+            <div class="feature-banner-title">
+              ${icon('sparkles')}
+              <span>Added Feature #3: Interactive Todo &amp; Academic Deadline Kanban Hub</span>
+            </div>
+            <p>
+              Upgrades the empty legacy Dashboard Todo List into a live 3-column Kanban tracker synced with your Fall 2026 BS-SE courses and persisted automatically.
+            </p>
+          </div>
+          <button class="btn btn-purple" data-action="open-add-task">${icon('plus')}<span>Add Deadline</span></button>
+        </div>
+
+        <div class="row-between">
+          <div class="seg-tabs">
+            ${courses.map(code => `
+              <button class="seg-tab ${s.plannerFilter === code ? 'active' : ''}" data-action="planner-filter" data-course="${esc(code)}">${code === 'ALL' ? 'All Courses' : esc(code)}</button>
+            `).join('')}
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);">Showing <strong>${tasks.length}</strong> items</span>
+        </div>
+
+        <div class="kanban-grid">
+          ${cols.map(col => {
+            const items = tasks.filter(t => t.status === col.key);
+            return `
+              <div class="kanban-col">
+                <div class="kanban-col-head">
+                  <div class="kanban-col-title">
+                    <span class="kanban-dot" style="background:${col.dot};"></span>
+                    <span>${col.title}</span>
+                  </div>
+                  <span class="badge badge-neutral mono">${items.length}</span>
+                </div>
+                ${items.length === 0 ? `
+                  <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:12px;border:1px dashed var(--border-strong);border-radius:8px;">
+                    No items in ${col.title}.
+                  </div>
+                ` : items.map(t => `
+                  <div class="task-card">
+                    <div class="row-between">
+                      <span class="badge badge-info mono">${esc(t.course)}</span>
+                      <div class="row-center" style="gap:5px;">
+                        <span class="badge ${t.priority === 'High' ? 'badge-danger' : t.priority === 'Medium' ? 'badge-warning' : 'badge-neutral'}">${esc(t.priority)}</span>
+                        <span class="badge badge-neutral">${esc(t.type)}</span>
+                      </div>
+                    </div>
+                    <div class="task-card-title">${esc(t.title)}</div>
+                    <div class="task-card-meta">
+                      <span>Due: <strong class="mono">${esc(t.due)}</strong></span>
+                      <button class="btn btn-sm btn-outline" data-action="move-task" data-id="${esc(t.id)}" data-status="${col.next}">${col.nextLabel}</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     ADDED FEATURE #4A: Context-Aware UITU Campus AI Assistant
+     ------------------------------------------------------------------------ */
+  window.UITU.generateAssistantReply = function (query) {
+    const q = query.toLowerCase();
+    const s = window.UITU.state;
+    const { calcAttendance, calcGpaProjection, fmtPkr } = window.UITU;
+
+    if (q.includes('attend') || q.includes('75') || q.includes('miss') || q.includes('risk')) {
+      const risks = s.enrolledCourses.map(c => ({ c, a: calcAttendance(c.held, c.attended) }));
+      const danger = risks.filter(x => x.a.status === 'danger');
+      if (danger.length) {
+        const d = danger[0];
+        return `⚠️ **Attendance Check:** Your overall average is **${window.UITU.calcOverallAttendance().toFixed(2)}%**, which is strong, **but ${d.c.code} (${d.c.title})** is currently at **${d.a.pct.toFixed(1)}%** (${d.c.attended}/${d.c.held}). Attend the next **${d.a.neededToRecover} consecutive classes** to clear UITU's 75% requirement. Both **CSE-301** (95.8%) and **CSE-301L** (100%) are completely safe!`;
+      }
+      return `✅ All 7 registered courses exceed UITU's 75% attendance minimum (Overall Average: **${window.UITU.calcOverallAttendance().toFixed(2)}%**).`;
+    }
+
+    if (q.includes('gpa') || q.includes('cgpa') || q.includes('grade') || q.includes('raise')) {
+      const p = calcGpaProjection();
+      return `📊 **CGPA Simulation:** Your current CGPA is **${s.student.cgpa.toFixed(2)}** (${s.student.earnedCredits} earned credits). With your projected Fall 2026 SGPA of **${p.projectedSgpa.toFixed(2)}**, your CGPA rises to **${p.projectedCgpa.toFixed(2)}** (**+${p.cgpaDelta.toFixed(2)}**)! To graduate with **${s.targetCgpa.toFixed(2)} CGPA**, you need an average SGPA of **${Math.max(0, p.requiredFutureSgpa).toFixed(2)}** across your remaining ${p.remainingAfterTerm} credit hours.`;
+    }
+
+    if (q.includes('fee') || q.includes('balance') || q.includes('challan') || q.includes('due')) {
+      return `💳 **Financial Ledger Summary:** Your current balance is **Rs. ${s.student.currentBalance.toLocaleString('en-PK')}** (Loan/Deferment: Rs. 0). Pending Fall 2026 installment challan **CH-2026-005414** is due **28 Dec 2026** via Meezan Bank or 1Link/Kuickpay.`;
+    }
+
+    if (q.includes('deadline') || q.includes('todo') || q.includes('task') || q.includes('lab')) {
+      const pending = s.plannerTasks.filter(t => t.status !== 'done');
+      return `📌 **Active Todo Items (${pending.length}):**<br/>` + pending.slice(0, 4).map(t => `• **${t.course}**: ${t.title} (Due ${t.due})`).join('<br/>');
+    }
+
+    if (q.includes('course') || q.includes('class') || q.includes('timing') || q.includes('room')) {
+      return `🗓️ **Key Fall 2026 Courses (Sec A):**<br/>• **CSE-301 (Theory)**: Usman Waheed — Thu 15:30–17:25 (COMPUTING LAB LIBRARY)<br/>• **CSE-301L (Lab)**: Talha Ahmed — Mon 14:30–17:25 (Communication System Lab)<br/>• **CSC-312**: Fauzan Saeed — Thu 08:30–11:25 (R-301)`;
+    }
+
+    return `I checked your live **eDU SMARTZ** profile (**24SP-005-SE**): CGPA **${s.student.cgpa.toFixed(2)}**, Average Attendance **${window.UITU.calcOverallAttendance().toFixed(2)}%** (1 caution in CSC-314), Current Balance **Rs. 76,094**, and **${s.plannerTasks.filter(t => t.status !== 'done').length} open Todos**. Try asking about *attendance risk*, *how to boost CGPA*, *deadlines*, or *fee balance*!`;
+  };
+
+  function formatRichText(text) {
+    return text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+
+  window.UITU.renderAssistantDrawer = function () {
+    const s = window.UITU.state;
+    const { icon, esc } = window.UITU;
+    const quickPrompts = [
+      'Check my 75% attendance risk',
+      'How can I raise my 2.31 CGPA?',
+      'Show my upcoming deadlines',
+      'Summarize my fee balance',
+      'Show my CSE-301 timings & rooms'
+    ];
+
+    return `
+      <aside class="drawer-panel" role="dialog" aria-label="UITU Campus AI Assistant">
+        <div class="drawer-header">
+          <div class="row-center">
+            <div style="width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,0.18);display:grid;place-items:center;">
+              ${icon('sparkles')}
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:14.5px;">UITU Campus AI Assistant</div>
+              <div style="font-size:11px;opacity:0.85;">Connected to 24SP-005-SE · Added Feature</div>
+            </div>
+          </div>
+          <button class="icon-btn" style="background:rgba(255,255,255,0.14);border:none;color:#FFF;" data-action="close-assistant" aria-label="Close">${icon('close')}</button>
+        </div>
+
+        <div class="drawer-messages" id="assistant-messages">
+          ${s.chatMessages.map(m => `<div class="chat-bubble ${m.role}">${formatRichText(m.text)}</div>`).join('')}
+        </div>
+
+        <div class="drawer-prompts">
+          ${quickPrompts.map(p => `<button type="button" class="prompt-chip" data-action="assistant-prompt" data-q="${esc(p)}">${esc(p)}</button>`).join('')}
+        </div>
+
+        <form id="assistant-form" class="drawer-input-row">
+          <input id="assistant-input" class="form-control" type="text" placeholder="Ask about CGPA, attendance, fees, courses..." autocomplete="off" required />
+          <button type="submit" class="btn btn-purple" aria-label="Send">${icon('send')}</button>
+        </form>
+      </aside>
+    `;
+  };
+
+  /* ------------------------------------------------------------------------
+     ADDED FEATURE #4B: Global Command Palette (Ctrl+K)
+     ------------------------------------------------------------------------ */
+  window.UITU.renderCommandPalette = function () {
+    const s = window.UITU.state;
+    const { icon, esc } = window.UITU;
+    const q = (s.cmdQuery || '').trim().toLowerCase();
+
+    const commands = [
+      { label: 'Dashboard (eDU SMARTZ Home)', meta: 'Core Portal', action: 'nav', val: 'dashboard' },
+      { label: 'Course — Registered Fall 2026 Courses', meta: 'Core Portal', action: 'nav', val: 'courses' },
+      { label: 'Attendance & Safe-Miss Advisor', meta: 'Added Feature', action: 'nav', val: 'attendance' },
+      { label: 'CGPA Predictor & Target Solver', meta: 'Added Feature', action: 'nav', val: 'gpa-planner' },
+      { label: 'Todo & Academic Deadline Kanban Hub', meta: 'Added Feature', action: 'nav', val: 'planner' },
+      { label: 'Exam — Official Transcript & GPA History', meta: 'Core Portal', action: 'nav', val: 'transcript' },
+      { label: 'Fee — Financial Ledger & Bank Challans', meta: 'Core Portal', action: 'nav', val: 'finance' },
+      { label: 'General — S³ Support Desk', meta: 'Core Portal', action: 'nav', val: 'support' },
+      { label: 'General — Feedbacks / QEC Surveys', meta: 'Core Portal', action: 'nav', val: 'evaluations' },
+      { label: 'Open UITU Campus AI Assistant', meta: 'Added Feature', action: 'assistant', val: '' },
+      { label: `Toggle ${s.theme === 'dark' ? 'Light' : 'Dark'} Mode`, meta: 'Appearance', action: 'theme', val: '' }
+    ];
+
+    s.enrolledCourses.forEach(c => {
+      commands.push({ label: `${c.code} — ${c.title}`, meta: c.instructor, action: 'course', val: c.code });
+    });
+
+    const matches = q ? commands.filter(c => c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q)) : commands.slice(0, 9);
+
+    return `
+      <div class="cmd-panel" role="dialog" aria-label="Quick Command Search">
+        <div class="cmd-input-wrap">
+          ${icon('search')}
+          <input id="cmd-input" class="cmd-input" type="text" value="${esc(s.cmdQuery)}" placeholder="Jump to module, course (e.g. CSE-301), or action..." autofocus />
+          <kbd style="font-size:10.5px;padding:2px 6px;border-radius:4px;border:1px solid var(--border-strong);color:var(--text-muted);">ESC</kbd>
+        </div>
+        <div class="cmd-results">
+          ${matches.length === 0 ? `<div style="padding:18px;text-align:center;color:var(--text-muted);">No matching commands.</div>` : matches.map(m => `
+            <button type="button" class="cmd-item" data-action="cmd-exec" data-cmd-type="${m.action}" data-cmd-val="${esc(m.val)}">
+              <span style="font-weight:600;font-size:13px;">${esc(m.label)}</span>
+              <span class="badge badge-neutral">${esc(m.meta)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  };
+})();
+
+
+/* ==========================================================================
+   UITU eDU SMARTZ — White Sidebar Shell, Two-Tier Topbar & Controller
+   ========================================================================== */
+
+(function () {
+  const U = window.UITU;
+
+  const VIEW_TITLES = {
+    dashboard:     'Dashboard',
+    courses:       'Course',
+    attendance:    'Marked Attendance & Advisor',
+    transcript:    'Exam & Transcript',
+    finance:       'Fee & Financial Ledger',
+    support:       'General · S³ Support Desk',
+    evaluations:   'General · Feedbacks & Surveys',
+    profile:       'Student Overview & Profile',
+    'gpa-planner': 'CGPA Predictor',
+    planner:       'Todo & Deadline Kanban'
+  };
+
+  function showToast(msg) {
+    const stack = document.getElementById('toast-stack');
+    if (!stack) return;
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = `${U.icon('check')}<span>${U.esc(msg)}</span>`;
+    stack.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', U.state.theme);
+  }
+
+  function renderViewContent() {
+    switch (U.state.activeView) {
+      case 'dashboard':   return U.renderDashboard();
+      case 'courses':     return U.renderCourses();
+      case 'attendance':  return U.renderAttendance();
+      case 'transcript':  return U.renderTranscript();
+      case 'finance':     return U.renderFinance();
+      case 'support':     return U.renderSupport();
+      case 'evaluations': return U.renderEvaluations();
+      case 'profile':     return U.renderProfile();
+      case 'gpa-planner': return U.renderGpaPlanner();
+      case 'planner':     return U.renderPlanner();
+      default:            return U.renderDashboard();
+    }
+  }
+
+  function renderShell() {
+    const s = U.state;
+    const st = s.student;
+    const pageTitle = VIEW_TITLES[s.activeView] || 'Dashboard';
+    const openTodos = s.plannerTasks.filter(t => t.status !== 'done').length;
+    const riskCount = s.enrolledCourses.filter(c => U.calcAttendance(c.held, c.attended).status === 'danger').length;
+
+    return `
+      <div class="portal-shell">
+        <div class="sidebar-scrim ${s.mobileNavOpen ? 'open' : ''}" data-action="close-mobile-nav"></div>
+        <aside class="sidebar ${s.mobileNavOpen ? 'open' : ''}">
+          <div class="sidebar-brand">
+            <div class="brand-lockup">${U.UIT_LOGO_SVG}</div>
+            <button class="brand-collapse-icon" data-action="close-mobile-nav" title="Sidebar">&laquo;</button>
+          </div>
+
+          <nav class="sidebar-scroll" aria-label="eDU SMARTZ Navigation">
+            <!-- Exact Real UITU Portal Sidebar Items -->
+            <div class="nav-group">
+              <button class="nav-item ${s.activeView === 'dashboard' ? 'active' : ''}" data-nav="dashboard">
+                ${U.icon('dashboard')}<span>Dashboard</span>
+              </button>
+
+              <button class="nav-item ${s.activeView === 'courses' && s.courseTab === 'enrolled' ? 'active' : ''}" data-action="nav-courses" data-tab="enrolled">
+                ${U.icon('courses')}<span>Course</span>
+              </button>
+
+              <button class="nav-item ${s.activeView === 'transcript' ? 'active' : ''}" data-action="toggle-menu" data-menu="exam">
+                ${U.icon('exam')}<span>Exam</span><span class="nav-chevron">${s.openMenus.exam ? '&#9662;' : '&#8250;'}</span>
+              </button>
+              ${s.openMenus.exam ? `
+                <div class="nav-submenu">
+                  <button class="nav-subitem ${s.activeView === 'transcript' ? 'active' : ''}" data-nav="transcript">Result &amp; Transcript</button>
+                  <button class="nav-subitem ${s.activeView === 'gpa-planner' ? 'active' : ''}" data-nav="gpa-planner">CGPA Simulator</button>
+                </div>
+              ` : ''}
+
+              <button class="nav-item ${s.activeView === 'finance' ? 'active' : ''}" data-action="toggle-menu" data-menu="fee">
+                ${U.icon('finance')}<span>Fee</span><span class="nav-chevron">${s.openMenus.fee ? '&#9662;' : '&#8250;'}</span>
+              </button>
+              ${s.openMenus.fee ? `
+                <div class="nav-submenu">
+                  <button class="nav-subitem ${s.activeView === 'finance' ? 'active' : ''}" data-nav="finance">Financial Ledger</button>
+                  <button class="nav-subitem" data-action="view-challan" data-id="CH-2026-005414">Print Bank Challan</button>
+                </div>
+              ` : ''}
+
+              <button class="nav-item ${['support', 'evaluations', 'profile'].includes(s.activeView) ? 'active' : ''}" data-action="toggle-menu" data-menu="general">
+                ${U.icon('general')}<span>General</span><span class="nav-chevron">${s.openMenus.general ? '&#9662;' : '&#8250;'}</span>
+              </button>
+              ${s.openMenus.general ? `
+                <div class="nav-submenu">
+                  <button class="nav-subitem ${s.activeView === 'support' ? 'active' : ''}" data-nav="support">S&sup3; Support Desk</button>
+                  <button class="nav-subitem ${s.activeView === 'evaluations' ? 'active' : ''}" data-nav="evaluations">Feedbacks / Surveys</button>
+                  <button class="nav-subitem ${s.activeView === 'profile' ? 'active' : ''}" data-nav="profile">Student Profile</button>
+                </div>
+              ` : ''}
+
+              <button class="nav-item ${s.activeView === 'courses' && s.courseTab === 'cce' ? 'active' : ''}" data-action="nav-courses" data-tab="cce">
+                ${U.icon('registration')}<span>Registration</span><span class="nav-chevron">&#8250;</span>
+              </button>
+            </div>
+
+            <!-- Added Desired Features Group -->
+            <div class="nav-group" style="border-top:1px solid var(--border-subtle);padding-top:6px;">
+              <div class="nav-group-label">
+                <span>Smart Features</span>
+                <span class="nav-group-pill">NEW</span>
+              </div>
+
+              <button class="nav-item ${s.activeView === 'gpa-planner' ? 'active' : ''}" data-nav="gpa-planner">
+                ${U.icon('gpa')}<span>CGPA Predictor</span><span class="nav-badge purple">Sim</span>
+              </button>
+
+              <button class="nav-item ${s.activeView === 'attendance' ? 'active' : ''}" data-nav="attendance">
+                ${U.icon('attendance')}<span>Attendance</span>${riskCount ? `<span class="nav-badge warn">${riskCount} Risk</span>` : ''}
+              </button>
+
+              <button class="nav-item ${s.activeView === 'planner' ? 'active' : ''}" data-nav="planner">
+                ${U.icon('planner')}<span>Todo Kanban</span><span class="nav-badge teal">${openTodos}</span>
+              </button>
+
+              <button class="nav-item" data-action="open-assistant">
+                ${U.icon('sparkles')}<span>Campus AI Helper</span><span class="nav-badge purple">AI</span>
+              </button>
+            </div>
+          </nav>
+
+          <div class="sidebar-footer">
+            <span>eDU SMARTZ · NextGen</span>
+            <button class="btn btn-sm btn-ghost" style="height:26px;padding:0 8px;" data-action="logout" title="Sign Out">
+              ${U.icon('logout')}
+            </button>
+          </div>
+        </aside>
+
+        <div class="shell-main">
+          <!-- Tier 1 Topbar (Exact Right-Aligned Welcome Header + Added Quick Tools) -->
+          <header class="topbar">
+            <div class="topbar-left">
+              <button class="mobile-menu-btn" data-action="open-mobile-nav" aria-label="Open menu">${U.icon('menu')}</button>
+              <button class="cmd-trigger" data-action="open-cmd" title="Quick Search (Ctrl+K)">
+                ${U.icon('search')}<span>Quick search...</span><kbd>Ctrl K</kbd>
+              </button>
+            </div>
+
+            <div class="topbar-actions">
+              <button class="icon-btn" data-action="toggle-theme" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+                ${U.icon(s.theme === 'dark' ? 'sun' : 'moon')}
+              </button>
+
+              <button class="assistant-topbar-btn" data-action="open-assistant">
+                ${U.icon('sparkles')}<span>Ask AI</span>
+              </button>
+
+              <button class="welcome-user-pill" style="border:none;background:transparent;" data-nav="profile" title="View Student Profile">
+                <span style="color:var(--edu-blue);display:inline-flex;">${U.icon('bars')}</span>
+                <span class="hide-sm">Welcome,</span>
+                <strong>${U.esc(st.name)} | ${U.esc(st.regNo)}</strong>
+              </button>
+            </div>
+          </header>
+
+          <!-- Tier 2 Subheader (Exact Real UITU Portal ID / Enrollment / Section / Date Bar) -->
+          <div class="subheader">
+            <div class="subheader-left">
+              <span class="subheader-title">${U.esc(pageTitle)}</span>
+              <span class="subheader-divider"></span>
+              <span class="subheader-meta">
+                My ID: ${U.esc(st.regNo)} &nbsp; My Enrollment No.: ${U.esc(st.enrollmentNo)} &nbsp; My Section: ${U.esc(st.section)}
+              </span>
+            </div>
+            <div class="subheader-date-pill">
+              Today: <strong>${U.esc(st.todayLabel)}</strong>
+            </div>
+          </div>
+
+          <main class="page-content">
+            ${renderViewContent()}
+          </main>
+
+          <footer class="portal-bottom-footer">
+            <span>UIT University, Karachi &bull; CSE-301 Software Construction and Development (Lab 10)</span>
+            <strong>eDU SMARTZ</strong>
+          </footer>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderOverlays() {
+    const asstHost = document.getElementById('assistant-host');
+    if (U.state.assistantOpen && U.state.isLoggedIn) {
+      asstHost.classList.remove('hidden');
+      asstHost.setAttribute('aria-hidden', 'false');
+      asstHost.innerHTML = U.renderAssistantDrawer();
+      const box = document.getElementById('assistant-messages');
+      if (box) box.scrollTop = box.scrollHeight;
+    } else {
+      asstHost.classList.add('hidden');
+      asstHost.setAttribute('aria-hidden', 'true');
+      asstHost.innerHTML = '';
+    }
+
+    const cmdHost = document.getElementById('cmd-host');
+    if (U.state.cmdOpen && U.state.isLoggedIn) {
+      cmdHost.classList.remove('hidden');
+      cmdHost.setAttribute('aria-hidden', 'false');
+      cmdHost.innerHTML = U.renderCommandPalette();
+      const input = document.getElementById('cmd-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    } else {
+      cmdHost.classList.add('hidden');
+      cmdHost.setAttribute('aria-hidden', 'true');
+      cmdHost.innerHTML = '';
+    }
+  }
+
+  function render() {
+    applyTheme();
+    const root = document.getElementById('app');
+    root.innerHTML = U.state.isLoggedIn ? renderShell() : U.renderLogin();
+    renderOverlays();
+  }
+
+  /* ---- Modals ---- */
+  function openModal(title, bodyHtml) {
+    const host = document.getElementById('modal-host');
+    host.innerHTML = `
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <strong style="font-size:15px;">${title}</strong>
+          <button class="icon-btn" style="width:30px;height:30px;" data-action="close-modal" aria-label="Close">${U.icon('close')}</button>
+        </div>
+        <div class="modal-body">${bodyHtml}</div>
+      </div>
+    `;
+    host.classList.remove('hidden');
+    host.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeModal() {
+    const host = document.getElementById('modal-host');
+    host.classList.add('hidden');
+    host.setAttribute('aria-hidden', 'true');
+    host.innerHTML = '';
+  }
+
+  function openCourseModal(code) {
+    const c = U.state.enrolledCourses.find(x => x.code === code);
+    if (!c) return;
+    const a = U.calcAttendance(c.held, c.attended);
+    openModal(
+      `<span class="mono" style="color:var(--edu-blue);margin-right:8px;">${U.esc(c.code)}</span>${U.esc(c.title)}`,
+      `
+        <div class="stack-md">
+          <div class="grid grid-3">
+            <div style="padding:11px;border-radius:8px;background:var(--bg-surface-subtle);"><div class="info-kv-label">Instructor</div><div style="font-weight:700;">${U.esc(c.instructor)}</div></div>
+            <div style="padding:11px;border-radius:8px;background:var(--bg-surface-subtle);"><div class="info-kv-label">Attendance</div><div class="mono" style="font-weight:700;">${a.pct.toFixed(1)}% (${c.attended}/${c.held})</div></div>
+            <div style="padding:11px;border-radius:8px;background:var(--bg-surface-subtle);"><div class="info-kv-label">Venue</div><div style="font-weight:700;">${U.esc(c.room)}</div></div>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-secondary);"><strong>Class Timings:</strong> ${U.esc(c.timings)}</div>
+          <div>
+            <h4 style="margin-bottom:6px;font-size:13px;">Fall 2026 Assessment Summary</h4>
+            <table class="data-table">
+              <thead><tr><th>Assessment</th><th>Obtained</th><th>Max</th></tr></thead>
+              <tbody>
+                <tr><td>Midterm Exam</td><td class="mono">${c.midterm}</td><td class="mono">${c.midtermMax}</td></tr>
+                <tr><td>Quizzes &amp; Assignments</td><td class="mono">${c.sessional}</td><td class="mono">${c.sessionalMax}</td></tr>
+                ${c.lab != null ? `<tr><td>Laboratory Work</td><td class="mono">${c.lab}</td><td class="mono">${c.labMax}</td></tr>` : ''}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h4 style="margin-bottom:6px;font-size:13px;">Course Outline</h4>
+            <ul style="margin:0;padding-left:18px;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">
+              ${c.syllabus.map(item => `<li>${U.esc(item)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `
+    );
+  }
+
+  function openChallanModal(id) {
+    const ch = U.state.challans.find(x => x.id === id) || U.state.challans[0];
+    const st = U.state.student;
+    if (!ch) return;
+    openModal(
+      `UIT University Fee Voucher — <span class="mono">${U.esc(ch.id)}</span>`,
+      `
+        <div class="challan-slip">
+          <div class="challan-head">
+            <div>${U.UIT_LOGO_SVG}</div>
+            <div style="text-align:right;">
+              <div class="mono" style="font-weight:800;font-size:13.5px;">${U.esc(ch.id)}</div>
+              <span class="badge ${ch.status === 'Paid' ? 'badge-success' : 'badge-warning'}">${U.esc(ch.status)}</span>
+            </div>
+          </div>
+          <div class="challan-grid">
+            <div><strong>Student Name:</strong> ${U.esc(st.name)}</div>
+            <div><strong>Registration No:</strong> <span class="mono">${U.esc(st.regNo)}</span></div>
+            <div><strong>Enrollment No:</strong> <span class="mono">${U.esc(st.enrollmentNo)}</span></div>
+            <div><strong>Program:</strong> ${U.esc(st.program)}</div>
+            <div><strong>Bank:</strong> ${U.esc(ch.bank)}</div>
+            <div><strong>Due Date:</strong> <span class="mono">${U.esc(ch.dueDate)}</span></div>
+          </div>
+          <table class="data-table" style="border:1px solid #CBD5E1;margin-bottom:12px;">
+            <thead><tr><th>Fee Particulars</th><th style="text-align:right;">Amount (PKR)</th></tr></thead>
+            <tbody>
+              ${ch.breakdown.map(b => `
+                <tr><td>${U.esc(b.item)}</td><td class="mono" style="text-align:right;font-weight:600;">${U.fmtPkr(b.amount)}</td></tr>
+              `).join('')}
+              <tr style="background:#E1F0FF;font-weight:800;">
+                <td>Net Total Payable</td>
+                <td class="mono" style="text-align:right;font-size:14.5px;color:#004A8F;">${U.fmtPkr(ch.amount)}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="row-between" style="font-size:11.5px;color:#475569;">
+            <span>1Link / Kuickpay ID: <strong class="mono">0248${ch.id.slice(-6)}</strong></span>
+            <span>${ch.paidDate ? `Paid on ${ch.paidDate}` : 'Payable before due date at Meezan Bank / 1Link'}</span>
+          </div>
+        </div>
+        <div class="row-between no-print" style="margin-top:14px;">
+          <button class="btn btn-outline" data-action="close-modal">Close</button>
+          <button class="btn btn-primary" data-action="print-page">${U.icon('printer')}<span>Print / Save Challan PDF</span></button>
+        </div>
+      `
+    );
+  }
+
+  function openAddTaskModal() {
+    openModal(
+      'Add New Todo / Academic Deadline',
+      `
+        <form id="add-task-form" class="stack-sm">
+          <div class="grid grid-2">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="task-course">Course</label>
+              <select id="task-course" class="form-control">
+                ${U.state.enrolledCourses.map(c => `<option value="${U.esc(c.code)}">${U.esc(c.code)} — ${U.esc(c.title)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="task-type">Type</label>
+              <select id="task-type" class="form-control"><option>Lab</option><option>Assignment</option><option>Quiz</option><option>Project</option><option>Report</option></select>
+            </div>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="task-title">Title</label>
+            <input id="task-title" class="form-control" type="text" placeholder="e.g., CSE-301 Final Lab Viva Prep" required />
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group" style="margin:0;"><label class="form-label" for="task-due">Due Date</label><input id="task-due" class="form-control" value="28 Dec 2026" required /></div>
+            <div class="form-group" style="margin:0;"><label class="form-label" for="task-priority">Priority</label><select id="task-priority" class="form-control"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+          </div>
+          <div class="row-between" style="margin-top:8px;">
+            <button type="button" class="btn btn-outline" data-action="close-modal">Cancel</button>
+            <button type="submit" class="btn btn-purple">${U.icon('plus')}<span>Add to Todo Board</span></button>
+          </div>
+        </form>
+      `
+    );
+  }
+
+  /* ---- Global Event Delegation ---- */
+  document.addEventListener('click', (e) => {
+    const navEl = e.target.closest('[data-nav]');
+    if (navEl) {
+      U.state.activeView = navEl.getAttribute('data-nav');
+      U.state.mobileNavOpen = false;
+      U.state.cmdOpen = false;
+      render();
+      return;
+    }
+
+    const actEl = e.target.closest('[data-action]');
+    if (!actEl) {
+      if (e.target.id === 'modal-host') closeModal();
+      if (e.target.id === 'assistant-host') { U.state.assistantOpen = false; renderOverlays(); }
+      if (e.target.id === 'cmd-host') { U.state.cmdOpen = false; renderOverlays(); }
+      return;
+    }
+
+    const action = actEl.getAttribute('data-action');
+    switch (action) {
+      case 'role-tab':
+        document.querySelectorAll('.portal-role-tab').forEach(b => b.classList.remove('active'));
+        actEl.classList.add('active');
+        break;
+      case 'toggle-menu': {
+        const m = actEl.getAttribute('data-menu');
+        U.state.openMenus[m] = !U.state.openMenus[m];
+        render();
+        break;
+      }
+      case 'nav-courses':
+        U.state.activeView = 'courses';
+        U.state.courseTab = actEl.getAttribute('data-tab') || 'enrolled';
+        U.state.mobileNavOpen = false;
+        render();
+        break;
+      case 'logout':
+        U.state.isLoggedIn = false;
+        U.state.assistantOpen = false;
+        U.saveState();
+        render();
+        break;
+      case 'toggle-theme':
+        U.state.theme = U.state.theme === 'dark' ? 'light' : 'dark';
+        U.saveState();
+        render();
+        showToast(`Switched to ${U.state.theme === 'dark' ? 'Dark' : 'Light'} Mode`);
+        break;
+      case 'open-mobile-nav': U.state.mobileNavOpen = true; render(); break;
+      case 'close-mobile-nav': U.state.mobileNavOpen = false; render(); break;
+      case 'course-tab': U.state.courseTab = actEl.getAttribute('data-tab'); render(); break;
+      case 'open-course': openCourseModal(actEl.getAttribute('data-code')); break;
+      case 'toggle-cce': {
+        const code = actEl.getAttribute('data-code');
+        const idx = U.state.registeredCce.indexOf(code);
+        if (idx >= 0) { U.state.registeredCce.splice(idx, 1); showToast(`Dropped ${code}`); }
+        else { U.state.registeredCce.push(code); showToast(`Registered request for ${code}`); }
+        U.saveState(); render();
+        break;
+      }
+      case 'att-sim': {
+        const code = actEl.getAttribute('data-code');
+        const op = actEl.getAttribute('data-op');
+        const cur = U.state.attendanceSim[code] || { addAttend: 0, addMiss: 0 };
+        if (op === 'attend') cur.addAttend += 1;
+        if (op === 'miss') cur.addMiss += 1;
+        if (op === 'reset') { cur.addAttend = 0; cur.addMiss = 0; }
+        U.state.attendanceSim[code] = cur;
+        render();
+        break;
+      }
+      case 'gpa-preset': {
+        const preset = actEl.getAttribute('data-preset');
+        const realistic = ['B+', 'A-', 'B', 'B+', 'A', 'A-', 'A-'];
+        U.state.enrolledCourses.forEach((c, i) => {
+          c.predictedGrade = preset === 'all-a' ? 'A' : (realistic[i] || 'B+');
+        });
+        U.saveState(); render();
+        showToast(preset === 'all-a' ? 'Simulated All-A semester!' : 'Restored realistic forecast.');
+        break;
+      }
+      case 'planner-filter': U.state.plannerFilter = actEl.getAttribute('data-course'); render(); break;
+      case 'move-task': {
+        const t = U.state.plannerTasks.find(x => x.id === actEl.getAttribute('data-id'));
+        if (t) {
+          t.status = actEl.getAttribute('data-status');
+          U.saveState(); render();
+          showToast(`Updated "${t.course}" deliverable status.`);
+        }
+        break;
+      }
+      case 'quick-toggle-task': {
+        const t = U.state.plannerTasks.find(x => x.id === actEl.getAttribute('data-id'));
+        if (t) {
+          t.status = 'done';
+          U.saveState(); render();
+          showToast(`Completed "${t.title}"!`);
+        }
+        break;
+      }
+      case 'open-add-task': openAddTaskModal(); break;
+      case 'view-challan': openChallanModal(actEl.getAttribute('data-id')); break;
+      case 'pay-challan': {
+        const ch = U.state.challans.find(x => x.id === actEl.getAttribute('data-id'));
+        if (ch) {
+          ch.status = 'Paid';
+          ch.paidDate = '18 Dec 2026';
+          U.state.student.currentBalance = Math.max(0, U.state.student.currentBalance - ch.amount);
+          U.state.financialLedger.push({
+            desc: `Online Payment (${ch.id}) — 1Link`,
+            nature: 'Tuition Fee',
+            session: 'Fall 2026',
+            date: '18 Dec 2026',
+            charging: 0,
+            amount: -ch.amount,
+            balance: U.state.student.currentBalance
+          });
+          U.saveState(); render();
+          showToast(`Payment confirmed for ${ch.id}!`);
+        }
+        break;
+      }
+      case 's3-filter': U.state.s3Filter = actEl.getAttribute('data-filter'); render(); break;
+      case 'open-assistant': U.state.assistantOpen = true; renderOverlays(); break;
+      case 'close-assistant': U.state.assistantOpen = false; renderOverlays(); break;
+      case 'assistant-prompt': {
+        const q = actEl.getAttribute('data-q');
+        U.state.chatMessages.push({ role: 'user', text: q });
+        U.state.chatMessages.push({ role: 'bot', text: U.generateAssistantReply(q) });
+        renderOverlays();
+        break;
+      }
+      case 'open-cmd': U.state.cmdOpen = true; U.state.cmdQuery = ''; renderOverlays(); break;
+      case 'cmd-exec': {
+        const type = actEl.getAttribute('data-cmd-type');
+        const val = actEl.getAttribute('data-cmd-val');
+        U.state.cmdOpen = false;
+        if (type === 'nav') { U.state.activeView = val; render(); }
+        else if (type === 'assistant') { U.state.assistantOpen = true; renderOverlays(); }
+        else if (type === 'theme') { U.state.theme = U.state.theme === 'dark' ? 'light' : 'dark'; U.saveState(); render(); }
+        else if (type === 'course') { renderOverlays(); openCourseModal(val); }
+        break;
+      }
+      case 'open-notifs':
+        openModal('Official UITU Announcements', U.state.announcements.map(n => `
+          <div style="padding:10px 0;border-bottom:1px solid var(--border-subtle);">
+            <div class="row-between"><span class="badge badge-${n.tagTone}">${U.esc(n.tag)}</span><span style="font-size:11.5px;color:var(--text-muted);">${U.esc(n.date)}</span></div>
+            <div style="font-weight:700;margin:4px 0;">${U.esc(n.title)}</div>
+            <div style="font-size:12.5px;color:var(--text-secondary);">${U.esc(n.body)}</div>
+          </div>
+        `).join(''));
+        break;
+      case 'open-activity-modal':
+        openModal('Complete Login & Portal Activity Log', `
+          <div class="activity-timeline">
+            ${U.state.activityLog.map(item => `
+              <div class="activity-item">
+                <div class="activity-time">${U.esc(item.date)}<br/>${U.esc(item.time)}</div>
+                <div class="activity-node-col"><span class="activity-ring"></span><span class="activity-line"></span></div>
+                <div class="activity-text">${U.esc(item.text)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `);
+        break;
+      case 'close-modal': closeModal(); break;
+      case 'print-page': window.print(); break;
+      case 'toast': e.preventDefault(); showToast(actEl.getAttribute('data-msg') || 'Done'); break;
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.getAttribute('data-action') === 'change-grade') {
+      const c = U.state.enrolledCourses.find(x => x.code === el.getAttribute('data-code'));
+      if (c) { c.predictedGrade = el.value; U.saveState(); render(); }
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.getAttribute('data-action') === 'target-cgpa') { U.state.targetCgpa = parseFloat(el.value); render(); }
+    if (el.id === 'cmd-input') { U.state.cmdQuery = el.value; renderOverlays(); }
+  });
+
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (form.id === 'login-form') {
+      e.preventDefault();
+      U.state.isLoggedIn = true;
+      U.state.activeView = 'dashboard';
+      U.saveState(); render();
+      showToast('Signed in to UITU eDU SMARTZ!');
+    } else if (form.id === 's3-form') {
+      e.preventDefault();
+      const id = 'S3-2026-' + (1500 + U.state.s3Tickets.length);
+      U.state.s3Tickets.unshift({
+        id,
+        department: document.getElementById('s3-dept').value,
+        priority: document.getElementById('s3-priority').value,
+        subject: document.getElementById('s3-subject').value.trim(),
+        description: document.getElementById('s3-desc').value.trim(),
+        date: '18 Dec 2026',
+        status: 'Open',
+        reply: 'Logged in S³ queue. Assigned to departmental coordinator.'
+      });
+      U.saveState(); render(); showToast(`Submitted Ticket ${id}`);
+    } else if (form.classList.contains('eval-form')) {
+      e.preventDefault();
+      const ev = U.state.evaluations.find(x => x.code === form.getAttribute('data-code'));
+      if (ev) {
+        const r1 = parseInt(form.querySelector('[name="r1"]').value, 10);
+        const r2 = parseInt(form.querySelector('[name="r2"]').value, 10);
+        ev.submitted = true;
+        ev.avg = Number(((r1 + r2) / 2).toFixed(1));
+        U.saveState(); render(); showToast(`Survey submitted for ${ev.code}`);
+      }
+    } else if (form.id === 'profile-form') {
+      e.preventDefault();
+      U.state.student.phone = document.getElementById('prof-phone').value.trim();
+      U.state.student.guardianPhone = document.getElementById('prof-guardian').value.trim();
+      U.state.student.address = document.getElementById('prof-addr').value.trim();
+      U.saveState(); render(); showToast('Profile updated.');
+    } else if (form.id === 'add-task-form') {
+      e.preventDefault();
+      U.state.plannerTasks.unshift({
+        id: 't' + Date.now(),
+        course: document.getElementById('task-course').value,
+        type: document.getElementById('task-type').value,
+        title: document.getElementById('task-title').value.trim(),
+        due: document.getElementById('task-due').value.trim(),
+        priority: document.getElementById('task-priority').value,
+        status: 'todo'
+      });
+      U.saveState(); closeModal(); render(); showToast('Added new Todo deadline.');
+    } else if (form.id === 'assistant-form') {
+      e.preventDefault();
+      const inp = document.getElementById('assistant-input');
+      const q = inp.value.trim();
+      if (!q) return;
+      U.state.chatMessages.push({ role: 'user', text: q });
+      U.state.chatMessages.push({ role: 'bot', text: U.generateAssistantReply(q) });
+      renderOverlays();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && U.state.isLoggedIn) {
+      e.preventDefault();
+      U.state.cmdOpen = !U.state.cmdOpen;
+      U.state.cmdQuery = '';
+      renderOverlays();
+    }
+    if (e.key === 'Escape') {
+      closeModal();
+      if (U.state.cmdOpen || U.state.assistantOpen) {
+        U.state.cmdOpen = false;
+        U.state.assistantOpen = false;
+        renderOverlays();
+      }
+    }
+  });
+
+  render();
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('modal') === 'challan' && U.state.isLoggedIn) {
+    openChallanModal('CH-2026-005414');
+  }
+  if (params.get('assistant') === '1' && U.state.isLoggedIn && U.state.chatMessages.length === 1) {
+    const q1 = 'Check my 75% attendance risk';
+    U.state.chatMessages.push({ role: 'user', text: q1 });
+    U.state.chatMessages.push({ role: 'bot', text: U.generateAssistantReply(q1) });
+    const q2 = 'How can I raise my 2.31 CGPA?';
+    U.state.chatMessages.push({ role: 'user', text: q2 });
+    U.state.chatMessages.push({ role: 'bot', text: U.generateAssistantReply(q2) });
+    renderOverlays();
+  }
+})();
+
+  </script>
+</body>
+</html>
